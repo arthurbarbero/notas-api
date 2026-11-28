@@ -1,13 +1,40 @@
 import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import { beforeEach, describe, it, mock, type Mock } from 'node:test'
-import type { TarefaDaApi } from './cliente.js'
-import { estadoInicial, executar, type Estado } from './tela.js'
+import type { Registro, TarefaDaApi } from './cliente.js'
+import { desenhar, estadoInicial, executar, type Estado } from './tela.js'
 
 const comprarPao = { id: 1, titulo: 'Comprar pão', situacao: 'open' } as TarefaDaApi
 const pagarLuz = { id: 2, titulo: 'Pagar a luz', situacao: 'done' } as TarefaDaApi
 const lerLivro = { id: 3, titulo: 'Ler um livro', situacao: 'open' } as TarefaDaApi
 const agora = () => 0
+
+const criacao = {
+  pedido: { metodo: 'POST', caminho: '/tarefas', corpo: JSON.stringify({ titulo: '  Ler um livro  ' }) },
+  resposta: { status: 201, textoDoStatus: 'Created', corpo: JSON.stringify(lerLivro), dados: lerLivro },
+  tempoEmMs: 12.4,
+} as Registro
+const listagem = {
+  pedido: { metodo: 'GET', caminho: '/tarefas?filtro=all' },
+  resposta: { status: 200, textoDoStatus: 'OK', corpo: '[]', dados: [] },
+  tempoEmMs: 3.6,
+} as Registro
+const remocao = {
+  pedido: { metodo: 'DELETE', caminho: '/tarefas/3' },
+  resposta: { status: 204, textoDoStatus: 'No Content', corpo: '', dados: undefined },
+  tempoEmMs: 2,
+} as Registro
+const naoEncontrada = {
+  pedido: { metodo: 'POST', caminho: '/tarefas/99/concluir' },
+  resposta: {
+    status: 404,
+    textoDoStatus: 'Not Found',
+    corpo: '{"erro":"tarefa_nao_encontrada","mensagem":"A tarefa 99 não foi encontrada."}',
+    dados: { erro: 'tarefa_nao_encontrada', mensagem: 'A tarefa 99 não foi encontrada.' },
+  },
+  tempoEmMs: 1,
+} as Registro
+const semResposta = { pedido: { metodo: 'GET', caminho: '/tarefas?filtro=all' }, resposta: undefined, tempoEmMs: 4 } as Registro
 
 describe('tela da página', () => {
   let respostas: Response[]
@@ -185,6 +212,83 @@ describe('tela da página', () => {
       assert.deepEqual(limpo.registros, [])
       assert.deepEqual([limpo.filtro, limpo.tarefas], ['done', []])
       assert.equal(fetch.mock.callCount(), 2)
+    })
+  })
+
+  describe('desenhar', () => {
+    it('003/CA-7: cada tarefa mostra #id, título e "aberta" ou "concluída"', () => {
+      const [aberta, concluida] = desenhar({ ...estadoInicial, tarefas: [comprarPao, pagarLuz] }).lista.split('</li>')
+      assert.match(aberta, /#1<[\s\S]*>Comprar pão<[\s\S]*>aberta</)
+      assert.match(concluida, /#2<[\s\S]*>Pagar a luz<[\s\S]*>concluída</)
+    })
+
+    it('003/CA-11: "Concluir" só aparece na tarefa aberta, e "Remover" aparece em todas, com data-acao e data-id', () => {
+      const [aberta, concluida] = desenhar({ ...estadoInicial, tarefas: [comprarPao, pagarLuz] }).lista.split('</li>')
+      assert.match(aberta, /<button [^>]*data-acao="concluir" data-id="1"[^>]*>Concluir<\/button>/)
+      assert.match(aberta, /<button [^>]*data-acao="pedirRemocao" data-id="1"[^>]*>Remover<\/button>/)
+      assert.doesNotMatch(concluida, /Concluir<\/button>|data-acao="concluir"/)
+      assert.match(concluida, /<button [^>]*data-acao="pedirRemocao" data-id="2"[^>]*>Remover<\/button>/)
+    })
+
+    it('003/CA-16: sem tarefas, a lista diz "Não há tarefas com esse filtro."', () => {
+      assert.match(desenhar(estadoInicial).lista, />Não há tarefas com esse filtro\.</)
+    })
+
+    it('003/D-9 e R-4: um título com HTML sai escapado em todas as regiões, e nenhum trecho tem o atributo style', () => {
+      const titulo = `<img src=x onerror=alert(1)> & "aspas" 'simples'`
+      const escapado = '&lt;img src=x onerror=alert(1)&gt; &amp; &quot;aspas&quot; &#39;simples&#39;'
+      const tarefa = { id: 4, titulo, situacao: 'open' } as TarefaDaApi
+      const registro = {
+        pedido: { metodo: 'POST', caminho: '/tarefas', corpo: JSON.stringify({ titulo }) },
+        resposta: { status: 201, textoDoStatus: 'Created', corpo: JSON.stringify(tarefa), dados: tarefa },
+        tempoEmMs: 1,
+      } as Registro
+      const desenho = desenhar({ ...estadoInicial, tarefas: [tarefa], registros: [registro], aviso: titulo, confirmacao: { id: '4', titulo } })
+      assert.ok(desenho.lista.includes(`>${escapado}<`))
+      assert.equal(desenho.aviso, escapado)
+      assert.equal(desenho.confirmacao, `Remover a tarefa #4, “${escapado}”?`)
+      assert.ok(desenho.painel.includes('&lt;img src=x onerror=alert(1)&gt;'))
+      for (const regiao of Object.values(desenho)) {
+        assert.doesNotMatch(regiao, /<img/)
+        assert.doesNotMatch(regiao, /\sstyle\s*=/i)
+      }
+    })
+
+    it('003/CA-21: o painel mostra do mais novo ao mais antigo, com método, caminho, status, rótulo, tempo e os dois corpos', () => {
+      const [novo, antigo] = desenhar({ ...estadoInicial, registros: [criacao, listagem] }).painel.split('</article>')
+      assert.match(novo, />POST<[\s\S]*>\/tarefas<[\s\S]*>201 Created<[\s\S]*>sucesso<[\s\S]*>12 ms</)
+      assert.match(novo, /Enviado[\s\S]*>\{&quot;titulo&quot;:&quot;  Ler um livro  &quot;\}</)
+      assert.match(novo, /Recebido[\s\S]*&quot;titulo&quot;: &quot;Ler um livro&quot;/)
+      assert.match(antigo, />GET<[\s\S]*>\/tarefas\?filtro=all<[\s\S]*>200 OK<[\s\S]*>4 ms</)
+    })
+
+    it('003/CA-22: o corpo recebido tem recuo de 2 espaços, e uma resposta sem corpo diz "Sem corpo."', () => {
+      const [criado, removido] = desenhar({ ...estadoInicial, registros: [criacao, remocao] }).painel.split('</article>')
+      assert.ok(criado.includes('{\n  &quot;id&quot;: 3,\n  &quot;titulo&quot;: &quot;Ler um livro&quot;,\n  &quot;situacao&quot;: &quot;open&quot;\n}'))
+      assert.match(removido, /Recebido[\s\S]*>Sem corpo\.</)
+    })
+
+    it('003/CA-23 e CA-26: sucesso, erro e pedido sem resposta têm classe e rótulo diferentes', () => {
+      const [sucesso, erro, falha] = desenhar({ ...estadoInicial, registros: [criacao, naoEncontrada, semResposta] }).painel.split('</article>')
+      assert.match(sucesso, /class="registro registro--sucesso"[\s\S]*>sucesso</)
+      assert.match(erro, /class="registro registro--erro"[\s\S]*>404 Not Found<[\s\S]*>erro</)
+      assert.match(falha, /class="registro registro--falha"[\s\S]*>sem resposta</)
+      assert.doesNotMatch(falha, /registro__status|Recebido/)
+    })
+
+    it('003/CA-24: o painel vazio diz "Nenhum pedido ainda."', () => {
+      assert.match(desenhar(estadoInicial).painel, />Nenhum pedido ainda\.</)
+    })
+
+    it('003/CA-25: o aviso mostra o texto do estado, e sem aviso fica vazio', () => {
+      assert.equal(desenhar({ ...estadoInicial, aviso: 'O título é obrigatório.' }).aviso, 'O título é obrigatório.')
+      assert.equal(desenhar(estadoInicial).aviso, '')
+    })
+
+    it('003/CA-12: a confirmação mostra o id e, quando há, o título', () => {
+      assert.equal(desenhar({ ...estadoInicial, confirmacao: { id: '3', titulo: 'Comprar pão' } }).confirmacao, 'Remover a tarefa #3, “Comprar pão”?')
+      assert.equal(desenhar({ ...estadoInicial, confirmacao: { id: 'abc' } }).confirmacao, 'Remover a tarefa #abc?')
+      assert.equal(desenhar(estadoInicial).confirmacao, '')
     })
   })
 

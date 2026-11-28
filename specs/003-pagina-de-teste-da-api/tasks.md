@@ -71,7 +71,7 @@
    - **Depende de:** 3.
    - **Commit:** `feat(pagina): estado e ações da página de teste`
 
-5. ⬜ **Tela: desenho em HTML escapado**
+5. ✅ **Tela: desenho em HTML escapado**
    - **Faz:** cria o modelo `html` e `desenhar()`, com as quatro regiões da seção 2 do plano (D-9, D-10). Todo valor interpolado sai escapado, e um trecho já montado entra sem escapar de novo.
    - **Arquivos:** `src/pagina/tela.ts` e `src/pagina/tela.spec.ts`.
    - **Pronto quando** os testes passam:
