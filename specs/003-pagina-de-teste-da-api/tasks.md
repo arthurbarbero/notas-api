@@ -88,7 +88,7 @@
    - **Depende de:** 4.
    - **Commit:** `feat(pagina): desenho da página com HTML escapado`
 
-6. ⬜ **Fontes e licenças**
+6. ✅ **Fontes e licenças**
    - **Faz:** baixa os dois `.woff2` do bloco `latin`, com a consulta da seção 2 do plano à API de CSS do Google Fonts. O pedido leva o `user-agent` de um navegador moderno, como na medição do plano. Baixa também os dois `OFL.txt` de `github.com/google/fonts` (D-4).
    - **Arquivos:** `src/pagina/fontes/montserrat.woff2`, `roboto-flex.woff2`, `OFL-montserrat.txt` e `OFL-roboto-flex.txt`.
    - **Pronto quando:**
