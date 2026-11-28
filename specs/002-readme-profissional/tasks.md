@@ -42,7 +42,7 @@
    - **Depende de:** 1.
    - **Commit:** `docs: capas do README`
 
-4. ⬜ **README**
+4. ✅ **README**
    - **Faz:** escreve o `README.md` com o esqueleto da seção 3.1 do plano, menos a gravação (D-1, D-5, D-8 a D-12). As seções são capa, selos, descrição, ferramentas, pré-requisitos, instalação, como executar, testes, estrutura, licença e autoria.
    - **Arquivos:** `README.md`.
    - **Pronto quando** as conferências da seção 5 do plano passam:
