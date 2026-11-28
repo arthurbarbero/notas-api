@@ -109,7 +109,7 @@
    - **Depende de:** 6.
    - **Commit:** `feat(pagina): estilo com azul bebê neon`
 
-8. ⬜ **HTML da página e entrega pela API**
+8. ✅ **HTML da página e entrega pela API**
    - **Faz:** escreve o `index.html` com a estrutura da seção 3 do plano (D-15 a D-17). Cria `entregarArquivoDaPagina()` com seis caminhos da lista: `/`, `/estilo.css`, `/cliente.js`, `/tela.js` e as duas fontes (D-5, D-20). Os `.ts` passam pelo `stripTypeScriptTypes` no modo `strip` (D-3). Em `atender()`, o `GET` vai para essa função antes do 404. O `/pagina.js` entra na tarefa 9.
    - **Arquivos:** `src/pagina/index.html`, `src/controllers/pagina.ts`, `src/controllers/tarefas.ts` e `src/controllers/pagina.spec.ts`.
    - **Pronto quando** os testes passam com o servidor na porta 0:
