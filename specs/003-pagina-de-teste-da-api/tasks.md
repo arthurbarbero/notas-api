@@ -32,7 +32,7 @@
    - **Depende de:** 1.
    - **Commit:** `build: sintaxe apagável, aviso experimental escondido e Node 22.13`
 
-3. ⬜ **Linguagem publicada: o contrato da API na página**
+3. ✅ **Linguagem publicada: o contrato da API na página**
    - **Faz:** cria os tipos do JSON da API e `fazerPedido()`, com as assinaturas da seção 2 do plano (D-11, D-12, D-24). O `fetch` e o `agora` entram como dependências. O `.catch()` do `fetch` transforma a falha num registro sem resposta.
    - **Arquivos:** `src/pagina/cliente.ts` e `src/pagina/cliente.spec.ts`.
    - **Paradas DDD:** DDD-440, com o texto da seção 1 do plano.
