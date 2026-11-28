@@ -3,7 +3,7 @@
 ⬜ pendente · 🚧 em andamento · ✅ pronta · ⛔ bloqueada
 
 - **Base:** [spec.md](spec.md) e [plan.md](plan.md). Os códigos CA-n, D-n e R-n apontam para esses dois arquivos. Os da spec 001 aparecem como 001/CA-n.
-- **Onde roda:** no worktree que a tarefa 1 cria, em `C:\Users\Arthur\Documents\Repositories\.worktrees\notas-api-pagina-de-teste`, na branch `feat/pagina-de-teste`. Da tarefa 2 em diante, o `/implementar 003` roda numa sessão nova, aberta no worktree. Assim, o hook de pré-commit confere o worktree, e não a pasta principal (002/R-6).
+- **Onde roda:** no worktree que a tarefa 1 cria, em `C:\Users\Arthur\Documents\Repositories\.worktrees\notas-api-pagina-de-teste`, na branch `feat/pagina-de-teste`. O Arthur pediu que a mesma sessão faça todas as tarefas. O hook de pré-commit dela confere a pasta principal, e não o worktree (002/R-6). Por isso, antes de cada commit, o typecheck e os testes rodam no worktree.
 - **Pronto, em toda tarefa:** `npm run typecheck` e `npm test` verdes. Cada teste novo começa por `003/` e cita o critério. Antes do commit, a busca pelo nome da empresa nos arquivos não acha nada (CA-30).
 - **Sem teste automático (decisão do Arthur):** a ligação com o DOM (D-22) e os critérios da última linha de teste da seção 5 do plano.
 - **Um commit por tarefa** (princípio 10). O título segue o Conventional Commits, e o corpo é em português. O push e o PR esperam o aval do Arthur.
@@ -21,7 +21,7 @@
    - **Depende de:** nenhuma.
    - **Commit:** `docs: spec, plano e tarefas da página de teste (spec 003)`
 
-2. ⬜ **Sintaxe apagável, aviso escondido e Node 22.13**
+2. ✅ **Sintaxe apagável, aviso escondido e Node 22.13**
    - **Faz:** o `tsconfig.json` ganha `"verbatimModuleSyntax": true` e `"erasableSyntaxOnly": true` (D-6). Os scripts `dev` e `test` passam `--disable-warning=ExperimentalWarning` ao Node (D-23). O `package.json` ganha `"engines": { "node": ">=22.13" }` (R-2), e o `package-lock.json` acompanha, com `npm install --package-lock-only`.
    - **Arquivos:** `tsconfig.json`, `package.json` e `package-lock.json`.
    - **Pronto quando:**
