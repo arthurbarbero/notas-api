@@ -21,7 +21,7 @@
    - **Depende de:** nenhuma.
    - **Commit:** `docs: spec, plano e tarefas do README (spec 002)`
 
-2. ⬜ **Licença MIT e versão mínima do Node**
+2. ✅ **Licença MIT e versão mínima do Node**
    - **Faz:** cria o `LICENSE` com o texto oficial da MIT, tirado de `gh api licenses/mit`, com o ano 2026 e o titular `arthurbarbero` (D-2). Põe `"license": "MIT"` e `"engines": { "node": ">=22.13" }` no `package.json` (D-6). O `package-lock.json` acompanha a mudança, com `npm install --package-lock-only`.
    - **Arquivos:** `LICENSE`, `package.json` e `package-lock.json`.
    - **Pronto quando:**
