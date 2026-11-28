@@ -574,6 +574,82 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
   Frases com mais de 25 palavras: 0
   ```
 
+### 2026-11-28 — `/implementar 002`: licença, capas e README
+- **Pedido:** `/implementar 002 - quero que cada commit seja feito a cada task hein`.
+- **O que a IA fez:** implementou as tarefas 1 a 5 no worktree `notas-api-readme-profissional`, na branch `docs/readme-profissional`. Cada tarefa tem o seu commit.
+  - Tarefa 1: criou o worktree a partir de `origin/main` e levou para a branch a spec, o plano, as tarefas e os episódios da 002.
+  - Tarefa 2: criou o `LICENSE` com o texto oficial da MIT e pôs `license` e `engines` no `package.json`.
+  - Tarefa 3: copiou as duas capas para `docs/readme/`. Na capa escura, um script do PowerShell pintou os quatro cantos com `#0D1117`.
+  - Tarefa 4: escreveu o `README.md`, com capa, selos, descrição, ferramentas, instalação, execução, testes, estrutura, licença e autoria.
+  - Tarefa 5: este episódio. Depois deste commit, a IA faz o push da branch e abre o PR.
+- **Onde a IA ajustou o plano:**
+  - `TAREFAS_ARQUIVO`: o plano punha a variável na mesma linha do `npm run dev`. O README manda definir a variável em cada terminal, porque a API e a CLI rodam em terminais separados.
+  - PowerShell: o exemplo usa `$env:TEMP`, e não `C:\temp`. A pasta temporária existe em todo Windows, e o projeto criaria `C:\temp` na raiz do disco.
+  - A primeira frase do README também explica a sigla API, como já explicava a CLI (CA-18).
+  - R-6: o plano previa uma sessão nova, aberta no worktree. A mesma sessão seguiu, e cada tarefa rodou o typecheck e os testes no worktree, antes do commit.
+  - Capa escura: a edição deixaria inválida a assinatura do manifesto C2PA do Google (credencial de conteúdo). Por isso, o manifesto saiu da capa escura. A capa clara mantém o dela.
+- **Revisão humana:**
+  - O pedido já trazia a regra de um commit por tarefa, e cada tarefa tem o seu.
+  - Depois da tarefa 4, a IA parou para pedir o aval do push, como dizia o plano (D-13). O Arthur respondeu: "Não entendi, nao é para voce parar, implemente todas as tasks".
+  - A tarefa 6, a gravação, espera o GIF do Arthur (D-7).
+- **Falta, na revisão do PR:** o Arthur confere a página da branch nos temas claro e escuro (CA-1, CA-2). A capa precisa trocar junto com o tema (R-1). Ele também lê o texto e abre o link do LinkedIn (CA-18, CA-19). Depois do merge, o `gh repo view` mostra a licença MIT (CA-15).
+- **Prova:** o typecheck saiu com 0 nas cinco tarefas. O resumo do `npm test`, rodado no worktree antes de cada commit:
+
+  ```text
+  tarefa 1: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 2: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 3: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 4: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 5: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  ```
+
+  Os commits das tarefas 1 a 4. O da tarefa 5 é o que traz este episódio.
+
+  ```text
+  $ git log --oneline origin/main..HEAD
+  66757c0 docs: README do projeto
+  395ece2 docs: capas do README
+  1031558 chore: licença MIT e versão mínima do Node
+  127714f docs: spec, plano e tarefas do README (spec 002)
+  ```
+
+  A conferência do README, por um script na pasta temporária da sessão, fora do repositório. Trechos da saída:
+
+  ```text
+  --- CA-3: selos e fontes ---
+  selo: Node.js = 22.13+ (cor 5FA04E)
+  selo: TypeScript = 7 (cor 3178C6)
+  selo: zod = 4 (cor 3E67B1)
+  selo: testes = node:test (cor 5FA04E)
+  selo: licença = MIT (cor yellow)
+  selos dinâmicos: 0
+  --- CA-9: bloco de uso contra a saída da CLI ---
+  igual: true
+  --- CA-13 e CA-14: caminhos relativos ---
+  docs/readme/capa-escura.jpg: existe
+  docs/readme/capa-clara.jpg: existe
+  LICENSE: existe
+  specs/001-gerenciamento-de-tarefas/plan.md#3-contratos: existe, âncora #3-contratos existe
+  --- CA-16: texto alternativo e diagrama ---
+  imagens: 6 | sem alt: 0
+  --- CA-17: dados pessoais ---
+  e-mails: []
+  caminhos pessoais: []
+  --- CA-18: frases com mais de 25 palavras, fora de código ---
+  frases: 60 | longas: nenhuma
+  --- CA-19: autoria ---
+  links do LinkedIn: [ 'https://www.linkedin.com/in/arthur-barbero' ]
+  ```
+
+  As oito entradas da árvore de pastas aparecem no README e existem no repositório (CA-13). As outras provas rodaram nas tarefas 2 a 4:
+  - CA-6: num clone novo do GitHub, numa pasta temporária, com os commits da branch, o `npm ci` saiu com 0 e sem aviso. Com `npm run dev`, `GET /tarefas` respondeu 200 e `[]`, no Node 24.14.1. O Node 22.13 fica sem prova (R-3).
+  - CA-7: a tabela de rotas bate com `src/controllers/tarefas.ts:50-81`.
+  - CA-10: no Git Bash e no PowerShell, com o exemplo do README, a CLI criou a tarefa #1 no arquivo novo. Depois, `GET /tarefas` mostrou a mesma tarefa.
+  - CA-12: as sete setas do diagrama são imports de `src/`, e o domínio não importa nenhuma outra camada.
+  - CA-15: o `LICENSE` difere do texto do `gh api licenses/mit` só na linha `Copyright (c) 2026 arthurbarbero`.
+  - R-4: os cinco selos responderam 200 no shields.io, e o ícone do zod existe.
+  - Capa escura: as quatro quinas ficaram com `#0D1017`, a um nível de `#0D1117` por causa da compressão. Nas caixas de 120 px dos cantos, o brilho máximo caiu de 255 para 59 a 62. Fora dos cantos, a diferença média para a original é de 0,68 por canal (CA-2).
+
 ## Ideias de cena
 - A memória do projeto: o que a IA lê antes de cada conversa (`CLAUDE.md`) e a regra que só vale numa pasta (`paths:`).
 - A rota no terminal: o `git grep` listando as paradas em ordem.
@@ -581,3 +657,4 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
 - O hook que disparou sem commit: sondas inofensivas, com um teste vermelho, até achar a causa.
 - Os dois canais num teste só: a API no processo do teste, a CLI num processo filho, e o arquivo como único ponto de encontro.
 - A IA propõe Docker e teste de README, e o humano corta: "É só um readme po".
+- A IA para e pede o aval do push, e o humano responde: "nao é para voce parar, implemente todas as tasks".

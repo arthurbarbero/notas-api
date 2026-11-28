@@ -61,7 +61,7 @@
    - **Depende de:** 2, por causa dos selos do Node e da licença, e 3, por causa das capas.
    - **Commit:** `docs: README do projeto`
 
-5. ⬜ **Diário, push e PR**
+5. 🚧 **Diário, push e PR**
    - **Faz:** escreve o episódio do `/implementar 002` no diário, com as saídas das conferências. Com o aval do Arthur, faz o push da branch e abre o PR. O merge é do Arthur.
    - **Arquivos:** `docs/video/notes.md`.
    - **Pronto quando:**
