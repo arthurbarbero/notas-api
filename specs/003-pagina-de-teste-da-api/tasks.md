@@ -98,7 +98,7 @@
    - **Depende de:** 1.
    - **Commit:** `chore(pagina): fontes Montserrat e Roboto Flex com a licença OFL`
 
-7. ⬜ **Estilo com azul bebê neon**
+7. ✅ **Estilo com azul bebê neon**
    - **Faz:** escreve o `estilo.css` com as variáveis, as fontes e os componentes da seção 2 do plano (D-1, D-2, D-18, D-19, D-21). Os componentes são a barra superior, os cartões, os botões, os filtros em pílula, os registros, o diálogo e a decoração. O foco visível usa contorno na cor de destaque e o brilho forte.
    - **Arquivos:** `src/pagina/estilo.css` e `src/pagina/estilo.spec.ts`.
    - **Pronto quando** os testes passam:
