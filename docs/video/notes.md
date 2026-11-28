@@ -1,0 +1,483 @@
+# Notas para o vídeo "DDD nesse projeto codado com IA"
+
+Material bruto para o roteiro. Cada episódio do diário guarda o pedido, o que a IA fez, o que a revisão humana mudou e a prova. No fim do projeto, estas notas viram o pedido do vídeo.
+
+## Como o vídeo vai ser feito
+Do mesmo jeito que o vídeo da Vitrine (outubro de 2026), descrito no guia `C:\Users\Arthur\Desktop\temp\claudio\2026-10-29-guia-video-com-voz-remotion-gemini.md` (fora do repositório):
+
+1. **Roteiro** num `.md` que começa com `/remotion:remotion-create`, com as seções `<goal>`, `<format>`, `<facts>`, `<assets>`, `<visual_identity>`, `<motion>`, `<storyboard>`, `<workflow>` e `<acceptance_criteria>`. O modelo está no Passo 1 do guia; o exemplo completo, em `2026-10-29-prompt-video-vitrine.md`, na mesma pasta.
+2. **Montagem** no Remotion Studio, uma cena por vez, com revisão do Arthur. A primeira versão sai sem som.
+3. **Voz** do Gemini (na Vitrine, `pt-br-assistant-5`) e trilha gerada por código. O Arthur confere a voz de ouvido; o MP4 só sai quando ele pedir.
+
+O que mais pesou no roteiro da Vitrine e vale aqui: lista de fatos fechada (o vídeo só afirma o que está nela), "o olho vai primeiro para" em cada cena e áreas de foco marcadas no material. Aqui o material são trechos de código e saídas do terminal, não fotos de tela.
+
+## Objetivo (rascunho, a decidir com o Arthur)
+- Público: _a definir_.
+- Ao fim, a pessoa sabe:
+  1. o que cada camada faz e por que o domínio não depende de nada;
+  2. como a IA foi guiada: memória do projeto, regra que só vale numa pasta, fluxo especificar → planejar → tarefas → implementar e revisão humana entre as fases;
+  3. _a definir_.
+
+## A rota DDD
+As paradas saem do próprio código, já em ordem e com arquivo e linha:
+
+```bash
+git grep -n -E -o "DDD-[0-9]{3}: [^.]*" -- src | sort -t: -k3
+```
+
+A rota está completa, com 14 paradas, e a listagem está no episódio da fatia 4. A tabela resume as estações (a regra está em `.claude/rules/ddd-route.md`).
+
+| Estação | Onde | O que mostra |
+|---|---|---|
+| 100 | `src/domain/` | a linguagem do negócio no código, as regras que o domínio sempre garante e os erros de domínio |
+| 200 | `src/store/` | persistência atrás de uma interface |
+| 300 | `src/service/` | as regras de negócio que orquestram o domínio |
+| 400 | `src/controllers/`, `src/cli.ts` | bordas: validação com zod e tradução de erro |
+| 500 | `src/index.ts` | montagem: onde as peças se ligam |
+| 600 | `src/**/*.spec.ts` | testes como especificação que roda |
+
+## Diário
+
+### 2026-11-28 — esqueleto e memória do projeto
+- **Pedido:** esqueleto Node + TypeScript, git, scripts e a memória do projeto no padrão do Claude em vez do Copilot. O texto completo está no fim deste episódio.
+- **O que a IA fez:** `package.json` (`"type": "module"` e 4 scripts); zod 4.6.7, TypeScript 7.0.2, tsx 4.23.15 e @types/node 22.20.7; `tsconfig.json`; `.gitignore`; `git init` na `main`; `CLAUDE.md`; `.claude/rules/service.md`; `.claude/rules/ddd-route.md`; `.claude/settings.json`; estas notas.
+- **Conversão do Copilot para o Claude:**
+  - `.github/copilot-instructions.md` → `CLAUDE.md` na raiz, lido no começo de toda conversa.
+  - Arquivo com `applyTo: "src/service/**"` → `.claude/rules/service.md` com `paths:`.
+  - `#attachment:Codebase` → sem equivalente: o Claude Code lê o repositório com as próprias ferramentas.
+  - "Nunca ler `.env`" → além do texto na memória, regra de bloqueio em `.claude/settings.json`. Ela barra a ferramenta de leitura e comandos de arquivo do Bash, como `cat`; não barra script que abre o arquivo por conta própria, e a documentação não diz que vale para o PowerShell.
+  - Fonte da conversão: code.claude.com/docs/en/memory, /permissions e /skills.
+- **Onde a IA questionou o pedido** (boa cena para o "codado com IA"):
+  - axios é cliente HTTP: faz requisição, não sobe servidor. O servidor da API ficou para o Arthur escolher.
+  - O TypeScript 7 não carrega mais o `@types/node` sozinho: com o `tsconfig` do pedido, `node:test`, `node:assert` e `process` dão erro TS2591. Entrou `"types": ["node"]`.
+  - Script de teste: `/src/**/*.spec.ts` (a partir da raiz do disco) virou `"src/**/*.spec.ts"`, entre aspas, para o próprio Node expandir o padrão em qualquer sistema.
+  - A regra de service citava `src/http`, que não existe na estrutura: virou `src/controllers/` e `src/cli.ts`.
+  - A máquina roda Node 24.14.1; o projeto declara Node 22 LTS e usa os tipos do 22.
+- **Prova:**
+  - `npm run typecheck` com `src/` vazia → `error TS18003: No inputs were found in config file`, saída 2. Esperado: o `include` aponta para `src/`, que ficou vazia por pedido.
+  - Cópia temporária, fora do repositório, com um esquema zod, um `index.ts` e um `.spec.ts`: sem `"types": ["node"]`, 3 erros TS2591 e saída 1; com a linha, saída 0. Um erro de tipo de propósito deu TS2322 e saída 1; `npm test` passou 1 teste; `tsx src/index.ts` rodou.
+  - `npm test` com `src/` vazia → 0 testes, saída 0.
+
+<details>
+<summary>Pedido original</summary>
+
+```text
+Crie o esqueleto de um projeto Node.js chamado notas-api (a pasta que ja estamos):
+
+- git inicializado - Repositório pessoal
+- package.json com "type":"module";
+- deps: zod'dev: typescript, tsx, @types/node
+- tsconfig.json com target ES2022, module e moduleResolution NodeNext, strict, esModuleInterop, skipLibCheck e forceCOnsistencyCasingInFileNames: true, outDir = dist, rootDir: src, include ["src"]
+- scripts npm: dev = tsx src/index.ts, cli = tsx src/cli.ts, test = node --import tsx --test /src/**/*.spec.ts
+typecheck = tsc --noEmit
+- gitignore cobrindo node_modules, .env, .env.*, dist.
+Não crie nenhum arquivo em src ainda. ao final, rode npm run typecheck para confirmar que tudo funciona
+
+Context engineering:
+Para todos os comandos abaixo, quero que converta para o padrão Claude da Anthropic, e não do Copilot
+
+- Crie o .github/copilot-instructions.md, a memória do projeto, injetada em toda conversa; precisa ser CURTA e FACTUAL. Seções:
+
+- Stack: node 22 lts, typescript ESM strict, zod na fronteira (HTTP/cli); testes com node:test via tsx, framework de HTTP usar axios.
+- Comandos: dev (api em localhost:3000), cli, test e typecheck, extraia do package.json, uma linha cada.
+- Estrutura: DDD-like = src/domain (tipos+zod, sem IO), src/store (persistencia in-memory atrás de interface), src/service (regras), src/controllers, src/cli.ts, specs/ (spec-driven).
+- Convenções: camadas não pulam (controllers/cli -> service -> store); entrada externa validada com zod; erros de domínio são classes traduzidas na borda; lógica nova nasce com teste'typecheck e test sempre verdes; nunca commitar segredos nem ler .env; Funções criadas para reaproveitamento de código são válidas, mas somente para casos grandes, não quero funções minúsculas que resolvem "um parafuso" do código, tem que ser uma rotina grande reaproveitada pra ser válida a criação da função.
+- fluxos de trabalho: /especificar -> planejar -> /tarefas -> /implementar, com revisão humana entre as fases; artefatos em specs/. Máximo de  +- 40 linhas. Nada de manual de estilo.
+
+- Quero que esse projeto sirva também para ensinar o padrão de design DDD, gostaria que no código tivesse comentários de no máx até 4 linhas que iniciem com um prefixo e uma numeração lógica que pudesse ser explicada em uma rota linear, da melhor maneira que puder. Quero que voce mesmo faça anotações para que no final consigamos criar um vídeo sobre "DDD nesse projeto codado com IA", como fazer o vídeo acredito que voce consiga pesquisar no contexto de conversas anteriores pesquisando pelo vídeo que fizemos sobre o site Vitrine.
+
+---
+applyTo: "src/service/**"
+---
+Regras de service: funções puras onde possível; nunca importar de src/http.
+#attachment:Codebase
+```
+
+</details>
+
+### 2026-11-28 — constituição do projeto
+- **Pedido:** criar `specs/constitution.md` com 10 princípios e a stack obrigatória, ditados pelo Arthur, sem alterar arquivo existente.
+- **O que a IA fez:** criou o arquivo com o texto ditado. Corrigiu só grafia, acento, concordância e maiúscula de nome próprio. Pôs o código entre crases.
+- **Onde a IA questionou o pedido:**
+  - `return await`: dentro de `try/catch`, `return algo()` sem `await` deixa o erro escapar do `catch`. Provado com Node.
+  - `const x = {} as Tipo`: o TypeScript aceita mesmo faltando campos. `: Tipo` e `satisfies Tipo` dão TS2739. Provado com o tsc 7.0.2.
+  - A constituição não entra sozinha na conversa: o Claude Code só carrega o `CLAUDE.md` e `.claude/rules/`.
+- **Revisão humana:** o Arthur liberou a mudança no `CLAUDE.md` ("isso é outra regra"). Entrou a linha `@specs/constitution.md`.
+- **Prova:** uma sessão nova do Claude, sem ferramenta liberada, devolveu o texto exato do princípio 10.
+
+### 2026-11-28 — skills do fluxo e padrão de escrita
+- **Pedido:** traduzir para o padrão do Claude os prompts do Copilot `especificar`, `planejar` e `tarefas`. Pôr no `CLAUDE.md` o padrão de escrita ASD-STE100, adaptado ao português.
+- **O que a IA fez:** `.claude/skills/especificar/SKILL.md`, `.claude/skills/planejar/SKILL.md` e `.claude/skills/tarefas/SKILL.md`. Seção "Respostas" no `CLAUDE.md`.
+- **Conversão do Copilot para o Claude:**
+  - `.github/prompts/<nome>.prompt.md` → `.claude/skills/<nome>/SKILL.md`, chamada com `/<nome> <texto>`.
+  - `mode: agent` sai: no Claude Code, a skill já roda com ferramentas.
+  - O texto depois do comando entra em `$ARGUMENTS`.
+  - Revisão humana entre as fases → `disable-model-invocation: true`. Só o Arthur inicia cada fase.
+- **Onde a IA ajustou o pedido:**
+  - `specs/<NNN>-<slug>spec.md` virou `specs/<NNN>-<slug>/spec.md`. O `/planejar` confirmou a pasta: "na mesma pasta da spec".
+  - "Com <papel>" virou "Como <papel>", o modelo clássico de história de usuário.
+  - `-[]` não vira caixa de marcar no Markdown. Ficou `- [ ]` seguido do número da tarefa.
+  - `argument-hint` com colchetes, porque a documentação recusa `<` e `>` no `name`.
+- **Prova:** registro de partida do Claude Code: `Loaded 32 unique skills (... project: 3 ...)`.
+- **Fontes:** code.claude.com/docs/en/skills; ASD-STE100 em en.wikipedia.org/wiki/Simplified_Technical_English e asd-ste100.org/about_STE.html.
+
+### 2026-11-28 — `/implementar` e status com emoji
+- **Pedido:** traduzir o prompt do Copilot `implementar` para o padrão do Claude. Trocar o `- [ ]` das tarefas por emojis.
+- **O que a IA fez:** `.claude/skills/implementar/SKILL.md`. Legenda de status no `/tarefas` e no `/implementar`: ⬜ pendente · 🚧 em andamento · ✅ pronta · ⛔ bloqueada.
+- **Conversão do Copilot para o Claude:** "as instructions" do Copilot viraram o `CLAUDE.md` e as regras de `.claude/rules/`, que o Claude Code carrega sozinho.
+- **Onde a IA ajustou o pedido:** a tarefa ganha 🚧 ao começar e ⛔ quando a spec está errada. Antes, só existiam "pendente" e "pronta".
+- **Prova:** registro de partida do Claude Code com 4 skills do projeto.
+
+### 2026-11-28 — `/especificar`: gerenciamento de tarefas (spec 001)
+- **Pedido:** `/especificar gerenciamento de tarefas: criar com título, listar (al/open/done), concluir e remover, via HTTP, e CLI`.
+- **O que a IA fez:** leu a constituição, o `CLAUDE.md` e as skills das fases seguintes. Fez 4 perguntas e escreveu a primeira versão de `specs/001-gerenciamento-de-tarefas/spec.md`, com 4 questões em aberto. Na revisão, fez mais 4 perguntas e ajustou a spec em duas rodadas. A versão final tem termos do domínio, 9 histórias de usuário, 20 requisitos, 30 critérios de aceite em EARS, 8 itens fora do escopo e nenhuma questão em aberto.
+- **Onde a IA questionou o pedido:**
+  - As tarefas vivem na memória da API. Uma CLI de comando avulso que chama a camada de serviço começa cada execução com a lista vazia.
+  - Remover é ação destrutiva, e o princípio 8 da constituição pede proteção.
+  - Concluir uma tarefa já concluída: erro de domínio ou pedido aceito sem mudança?
+  - O pedido não dava tamanho máximo para o título.
+  - "al" foi lido como `all`, sem pergunta.
+- **Decisões do Arthur antes da escrita** (três diferentes da recomendação da IA, boa cena para o "codado com IA"):
+  - CLI como cliente da API, com a mesma lista nos dois canais. A IA recomendou sessão interativa, com lista própria. A revisão trocou essa decisão (abaixo).
+  - Confirmação na CLI antes de remover; pela API, a tarefa sai direto. Igual à recomendação.
+  - Concluir tarefa já concluída é aceito sem mudança: repetir o pedido dá o mesmo resultado. A IA recomendou recusar com erro de domínio.
+  - Título de 1 a 200 caracteres, sem espaços nas pontas, repetido permitido. A IA recomendou 100.
+- **Revisão humana da spec** (o humano corrige o entendimento):
+  - Sobre a CLI: "o CLI faz a criação de uma tarefa direto no banco. Não precisa acessar a API no Controllers. Talvez usar os mesmos services mas a entrada é diferente." A CLI passou a usar a mesma camada de serviço, com entrada própria.
+  - A IA apontou o efeito: a CLI e a API rodam em processos separados, e a memória de um não é a do outro. O Arthur escolheu um banco local compartilhado. A IA tinha recomendado sessão interativa, com persistência em memória.
+  - Remover tarefa que não existe continua recusado com "não encontrada". O "Sim" da resposta servia para as duas leituras, e a IA perguntou de novo.
+  - "Tarefa" fica como termo desta funcionalidade, e o `CLAUDE.md` não muda.
+  - O formato do identificador da tarefa fica para o `/planejar`. A IA tinha escrito "identificador" sem dizer "da tarefa", e a resposta falou das pastas de `specs/`. A segunda pergunta deixou claro.
+  - Segunda rodada: "A persistencia pode ficar em memória, e quando eu rodar a api no local, ele vai ler do mesmo arquivo". O banco virou um arquivo local que a CLI e a API leem e gravam, e a persistência continua em memória. A IA tinha dito que o banco compartilhado deixava errado o "persistência em memória" do `CLAUDE.md`; o Arthur mostrou que não.
+  - A IA acrescentou o caso do primeiro uso: sem arquivo local, a lista começa vazia (CA-26).
+- **Efeito na estrutura:** nenhum. O "cli → service" e a "persistência em memória" do `CLAUDE.md` continuam certos.
+- **Prova:**
+
+  ```bash
+  f=specs/001-gerenciamento-de-tarefas/spec.md
+  for p in HU RF CA; do printf '%s: ' $p; grep -cE "^- \*\*$p-[0-9]+" "$f"; done
+  printf 'CA sem "Quando": '; grep -E '^- \*\*CA-' "$f" | grep -vc 'Quando'
+  printf 'RF sem CA:'; for n in $(seq 1 20); do grep -E '^- \*\*CA-' "$f" | grep -qE "RF-$n[,)]" || printf ' RF-%s' $n; done; echo ' (fim)'
+  ```
+
+  ```text
+  HU: 9
+  RF: 20
+  CA: 30
+  CA sem "Quando": 0
+  RF sem CA: (fim)
+  ```
+
+### 2026-11-28 — `/planejar`: plano da spec 001
+- **Pedido:** `/planejar 001`.
+- **O que a IA fez:** leu a spec e a constituição no disco. Fez 3 perguntas e testou 4 pontos com scripts descartáveis, fora do repositório. Criou `specs/001-gerenciamento-de-tarefas/plan.md`: 7 seções, 21 decisões, 6 riscos e 14 paradas da rota DDD. Pôs no RF-18 da spec a nota do caso raro.
+- **Onde a IA questionou o pedido:**
+  - O `CLAUDE.md` manda perguntar antes de adotar um servidor HTTP.
+  - O filtro usa `all`, `open` e `done`, e a situação precisava de valores no código e no JSON.
+  - Sem trava de arquivo, o RF-18 não vale por inteiro: sobra o caso de duas gravações no mesmo instante.
+- **Decisões do Arthur** (as três iguais à recomendação da IA): servidor `node:http`; situação `open` e `done`; caso raro do RF-18 aceito.
+- **O que os testes descartáveis mudaram no plano** (boa cena: a IA testa antes de afirmar):
+  - Sem sinal, `rl.question()` não termina quando a entrada fecha. O Node avisa "Detected unsettled top-level await" e sai com código 13. Com um `AbortSignal` ligado ao fechamento, a pergunta é cancelada, e o código é 0. Sem isso, o CA-18 falharia.
+  - No Windows, o `rename` sobre um arquivo aberto deu `EPERM`, e o conteúdo antigo ficou. O plano ganhou nova tentativa na troca do arquivo (D-8).
+  - zod 4.6.7, `import.meta.dirname` pelo tsx e `json()` de `node:stream/consumers` se comportaram como o plano supõe.
+- **Revisão humana do plano:** o Arthur seguiu para o `/tarefas` e aprovou a troca da linha do servidor no `CLAUDE.md`.
+- **Prova** (scripts na pasta temporária da sessão, não guardados):
+
+  ```text
+  $ printf '' | node readline-sinal.mjs sem-sinal
+  Warning: Detected unsettled top-level await at .../readline-sinal.mjs:8
+  saida=13
+  $ printf '' | node readline-sinal.mjs com-sinal
+  {"comSinal":true,"resposta":"cancelada (AbortError)"}
+  saida=0
+  $ node rename.mjs
+  {"comArquivoAberto":"EPERM","conteudo":"{\"v\":1}","jsonValido":{"titulo":"x"},"jsonQuebrado":"SyntaxError"}
+  ```
+
+  Conferência do plano por script: `seções: 1 2 3 4 5 6 7`, `CA sem teste: nenhum` e `paradas DDD: 14, em ordem e sem repetição: sim`.
+
+### 2026-11-28 — `/tarefas`: tarefas da spec 001 e a linha do servidor no `CLAUDE.md`
+- **Pedido:** `/tarefas 001`, com "e pode colocar a decisão no CLAUDE.md".
+- **O que a IA fez:** leu a spec e o plano no disco e trocou a linha do HTTP no `CLAUDE.md`. Criou `specs/001-gerenciamento-de-tarefas/tasks.md` com 13 tarefas. Cada tarefa tem arquivos, paradas DDD, critério de pronto, dependências e título de commit. Marcou no plano os dois pontos de decisão como resolvidos.
+- **Mudança de convenção no `CLAUDE.md`:**
+  - Antes: "HTTP: axios, como cliente. O servidor da API ainda não foi escolhido: pergunte antes de adotar um."
+  - Depois: "HTTP: servidor `node:http` (spec 001); axios como cliente, nos testes da API."
+- **Onde a IA ajustou a ordem do plano:**
+  - A linha `data/` do `.gitignore` entra na tarefa 9, antes que um comando real grave o arquivo. Por isso, a CLI (tarefa 10) depende da tarefa 9.
+  - A nova tentativa do `rename` (D-8) virou a tarefa 5, para o caso do Windows ter um commit só dele.
+  - O repositório ainda não tem commit. O commit inicial do esqueleto vem antes da tarefa 1 e é decisão do Arthur.
+- **Revisão humana das tarefas:** o Arthur seguiu para o `/implementar 001` sem mudar as tarefas.
+- **Prova:**
+
+  ```text
+  $ python tarefas.py tasks.md plan.md
+  legenda logo depois do título: True
+  tarefas: 13 | numeração 1..n: True
+  todas nascem ⬜: True
+  tarefa sem pronto, dependência ou commit: nenhuma
+  dependência para a frente: nenhuma
+  CA sem tarefa: nenhum
+  paradas DDD: 14 nas tarefas, 14 no plano, iguais: True
+  $ grep -n 'HTTP:' CLAUDE.md
+  9:- HTTP: servidor `node:http` (spec 001); axios como cliente, nos testes da API.
+  ```
+
+### 2026-11-28 — hook de pré-commit no padrão do Claude
+- **Pedido:** durante o `/implementar 001`, depois da tarefa 3: "Traduza para os padrões do claude: Crie o hook a mão, novo arquivo .githooks/pre-commit / set-e / echo "pre-commit: typecheck..."&& npm run typecheck / echo "pre-commit: tests..."&& npm run test".
+- **O que a IA fez:** criou `.claude/hooks/pre-commit.mjs` e o registrou como hook `PreToolUse` no `.claude/settings.json`. Antes de o Claude rodar `git commit`, o hook roda `npm run typecheck` e depois `npm run test`. Se um dos dois falhar, o commit não acontece, e o Claude recebe a saída do erro.
+- **Conversão do git para o Claude:**
+  - `.githooks/pre-commit` → `.claude/hooks/pre-commit.mjs`, ligado ao `git commit` pelo `.claude/settings.json`.
+  - "Antes do commit" → `PreToolUse` com `"if": "Bash(git commit *)"`. O filtro também pega o `git commit` depois de um `&&`.
+  - `set -e` → `process.exit(2)` no primeiro passo que falha. No Claude Code, o código de saída 2 bloqueia o comando e devolve o stderr ao Claude.
+  - `echo` → `console.error`. A saída do npm também vai para o stderr, e assim o Claude lê o motivo do bloqueio.
+  - `onFailure: "block"`: se o hook nem chega a rodar (falta o Node, o tempo acaba), o commit também não acontece, como no git.
+- **Onde a IA ajustou o pedido:**
+  - Uma segunda entrada vigia a ferramenta PowerShell, porque nesta máquina o Claude também roda `git` por ela.
+  - O script é em Node, não em shell. Ele roda igual no Git Bash e no PowerShell e não quebra se o git trocar as quebras de linha por CRLF.
+  - O hook do Claude só vigia os commits que o Claude faz. Um commit feito à mão no terminal não passa por ele.
+- **Revisão humana:** o Arthur respondeu "Pode seguir", sem mudanças.
+- **Prova:** o teste mandou ao script o JSON do hook pelo stdin, a partir da pasta `/`. Os dois arquivos com defeito eram temporários e já foram apagados.
+
+  ```text
+  [verde] saida=0 bytes_no_stdout=0
+  pre-commit: typecheck...
+  pre-commit: tests...
+  ℹ tests 24
+  ℹ pass 24
+  ℹ fail 0
+  [tipo-errado] saida=2 bytes_no_stdout=0
+  pre-commit: typecheck...
+  src/zz-erro-de-tipo-do-hook.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.
+  [teste-falho] saida=2 bytes_no_stdout=0
+  pre-commit: typecheck...
+  pre-commit: tests...
+  ℹ tests 25
+  ℹ pass 24
+  ℹ fail 1
+    AssertionError [ERR_ASSERTION]: falha proposital
+  ```
+
+  Na sessão, com um teste que falha de propósito, o hook bloqueou o `git commit --dry-run` três vezes:
+  - pela ferramenta Bash: `PreToolUse:Bash hook error: [node "$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit.mjs"]: pre-commit: typecheck...`;
+  - num comando composto: `git status --short | head -n 3 && git commit --dry-run`;
+  - pela ferramenta PowerShell: `PreToolUse:PowerShell hook error: [...]`.
+
+  O `git status --short` rodou sem disparar o hook. Sem o teste falho, o hook liberou o `git commit --dry-run`, e o git respondeu `nothing added to commit but untracked files present`. Nenhum commit foi criado.
+
+### 2026-11-28 — `/implementar 001`, fatia 1: domínio, persistência e serviço
+- **Pedido:** `/implementar 001`.
+- **O que a IA fez:** implementou as tarefas 1 a 6, uma de cada vez. Cada tarefa ganhou 🚧 ao começar e ✅ só com `npm run test` e `npm run typecheck` verdes. A fatia tem 6 arquivos de código, 5 arquivos de teste e a suíte de contrato. Ela escreveu 10 das 14 paradas da rota DDD.
+- **Pausa no meio:** depois da tarefa 3, entrou o pedido do hook de pré-commit (episódio anterior).
+- **Onde a IA ajustou o plano:**
+  - Título que não é texto recebe a mensagem "O título deve ser um texto.". No plano, qualquer tipo errado dava "O título é obrigatório.", e isso engana quem manda um número.
+  - O identificador em texto tem até 15 dígitos. Acima disso, o JavaScript perde precisão no número, e o zod responde em inglês.
+  - Concluir e remover conferem a resposta do repositório. Se outro processo remove a tarefa entre a busca e a gravação, o serviço lança `TarefaNaoEncontrada`.
+  - Testes além da lista das tarefas: pasta no lugar do arquivo (erro de leitura, CA-29), "só grava quando algo muda" e a tarefa que some antes da gravação.
+- **Revisão humana:** o Arthur respondeu "Pode seguir" e aprovou os ajustes. A IA alinhou com o código o exemplo da seção 2 do `plan.md`.
+- **Prova:** resumo do `npm run test` ao fim de cada tarefa. O `npm run typecheck` saiu com 0 nas seis.
+
+  ```text
+  tarefa 1: ℹ tests 14 · ℹ pass 14 · ℹ fail 0
+  tarefa 2: ℹ tests 16 · ℹ pass 16 · ℹ fail 0
+  tarefa 3: ℹ tests 24 · ℹ pass 24 · ℹ fail 0
+  tarefa 4: ℹ tests 41 · ℹ pass 41 · ℹ fail 0
+  tarefa 5: ℹ tests 44 · ℹ pass 44 · ℹ fail 0
+  tarefa 6: ℹ tests 58 · ℹ pass 58 · ℹ fail 0
+  ```
+
+  A nova tentativa na troca do arquivo (D-8) aparece no tempo de cada teste: 2 esperas de 20 ms, 5 esperas e nenhuma.
+
+  ```text
+  ✔ com EPERM duas vezes e depois sucesso, a tarefa fica gravada (66.8373ms)
+  ✔ CA-29: com EPERM sempre, o erro é ArmazenamentoIndisponivel, o arquivo antigo fica inteiro e nenhum temporário sobra (169.7267ms)
+  ✔ com outro código de erro, a falha vem na primeira chamada, sem nova tentativa (5.6948ms)
+  ```
+
+  ```text
+  $ grep -rnoE 'DDD-[0-9]{3}: [^.]*' src | sort -t: -k3
+  src/domain/tarefa.ts:3:DDD-110: Linguagem ubíqua
+  src/domain/tarefa.ts:6:DDD-120: Objeto de valor
+  src/domain/tarefa.ts:24:DDD-130: Entidade
+  src/domain/erros.ts:3:DDD-140: Erro de domínio
+  src/store/repositorio.ts:4:DDD-210: Repositório
+  src/store/repositorio.ts:7:DDD-220: Identidade dada pelo repositório
+  src/store/repositorio-em-arquivo.ts:15:DDD-230: Implementação trocável
+  src/service/tarefas.ts:7:DDD-310: Serviço de aplicação
+  src/service/tarefas.spec.ts:8:DDD-610: Teste como especificação
+  src/store/repositorio.contrato.ts:6:DDD-620: Teste de contrato
+  ```
+
+### 2026-11-28 — `/implementar 001`, fatia 2: API
+- **Pedido:** "Pode seguir", depois da revisão da fatia 1.
+- **O que a IA fez:** implementou as tarefas 7 a 9. Instalou o axios 1.21.1 como dependência de desenvolvimento, e o `npm` não achou falha de segurança conhecida. Criou a borda HTTP com `node:http`: quatro rotas, a tradução de erro e um log por falha. Criou a montagem em `src/index.ts` e pôs `data/` no `.gitignore`.
+- **Onde a IA ajustou o plano:**
+  - Duas falhas que só existem no HTTP viraram classes da borda: `JsonInvalido` e `RotaNaoEncontrada`. Assim, todo erro passa pela mesma tradução e gera um log só.
+  - O log de uma falha repete na `mensagem` o texto que o cliente recebe. O `content` traz o método, o endereço, o status e o erro.
+  - Um `TAREFAS_ARQUIVO` vazio vale como ausente.
+  - Nos testes, `mock.method` substitui o `console.warn` e o `console.error`. A saída dos testes fica limpa, e os testes conferem um log por falha.
+- **Revisão humana:** o Arthur respondeu "Pode seguir", sem mudanças.
+- **Prova:** resumo do `npm run test` ao fim de cada tarefa. O `npm run typecheck` saiu com 0 nas três.
+
+  ```text
+  tarefa 7: ℹ tests 72 · ℹ pass 72 · ℹ fail 0
+  tarefa 8: ℹ tests 78 · ℹ pass 78 · ℹ fail 0
+  tarefa 9: ℹ tests 78 · ℹ pass 78 · ℹ fail 0
+  ```
+
+  A API no ar, com `npm run dev` em segundo plano. A leitura não criou o arquivo.
+
+  ```text
+  $ curl -i http://localhost:3000/tarefas
+  HTTP/1.1 200 OK
+  content-type: application/json; charset=utf-8
+
+  []
+  data/tarefas.json existe: False
+  pasta data existe: False
+  {
+    mensagem: 'API no ar.',
+    content: {
+      url: 'http://localhost:3000/tarefas',
+      arquivo: 'C:\\...\\notas-api\\data\\tarefas.json'
+    }
+  }
+  $ git check-ignore -v data/tarefas.json
+  .gitignore:5:data/	data/tarefas.json
+  ```
+
+  A rota DDD chegou a 13 das 14 paradas. Falta a DDD-430, da CLI.
+
+### 2026-11-28 — hook de pré-commit: o filtro sai do `settings.json`
+- **O que aconteceu:** na tarefa 11, um teste ficou vermelho, e o hook bloqueou um comando de teste da IA que não tinha `git commit`. Com os testes verdes, esse disparo passava em silêncio.
+- **Como a IA achou a causa:** com o teste vermelho, cada disparo do hook bloqueia o comando, e isso torna o disparo visível. A IA rodou sete sondas inofensivas.
+  - `sed`, `grep` com pipe, variável num redirecionamento, `$?` e `cd` com `&&`, cada um sozinho: o hook não disparou.
+  - A forma exata do comando original, com 12 partes e `2>&1`, só com `echo`: o hook disparou.
+  - Conclusão: o filtro `"if": "Bash(git commit *)"` também dispara num comando longo que o Claude Code não consegue analisar.
+- **Correção:**
+  - O `.claude/settings.json` ficou com uma entrada só, `Bash|PowerShell`, sem `if`.
+  - O script lê o comando no JSON de entrada. Ele só confere quando acha `git` e depois `commit` no mesmo trecho do comando, e por isso também pega `git -C <pasta> commit`.
+  - O `statusMessage` saiu, porque o hook agora roda antes de todo comando.
+  - O custo é de cerca de 100 ms por comando. No PowerShell, `node -e 0` levou 78 a 115 ms, e o hook com um comando sem commit levou 95 a 119 ms.
+- **Revisão humana:** o Arthur respondeu "Pode seguir até o final e fazer o commit inaugural", sem mudanças.
+- **Prova:** o teste mandou ao script cinco entradas pelo stdin.
+
+  ```text
+  [comando-longo] saida=0 passos_conferidos=0
+  [status-e-echo] saida=0 passos_conferidos=0
+  [json-quebrado] saida=0 passos_conferidos=0
+  [git-commit] saida=0 passos_conferidos=2
+  [git-C-commit] saida=0 passos_conferidos=2
+  ```
+
+  Na sessão, com um teste que falha de propósito, o comando longo rodou sem bloqueio. O hook bloqueou o `git commit --dry-run` no Bash e no PowerShell, e também o `git -C <pasta> commit --dry-run`. Sem o teste falho, o hook liberou o `git commit --dry-run`. Nenhum commit foi criado.
+
+### 2026-11-28 — `/implementar 001`, fatia 3: CLI
+- **Pedido:** "Pode seguir", depois da revisão da fatia 2.
+- **O que a IA fez:** implementou as tarefas 10 e 11 em `src/cli.ts`. A CLI tem os comandos criar, listar, concluir e remover, a lista de comandos, a saída de erro e os códigos de saída. Ela também deixa um log quando o arquivo está inacessível. Os testes rodam a CLI num processo de verdade, com o `rodarCli()`.
+- **Onde a IA ajustou o plano:**
+  - Um comando desconhecido mostra `Erro: O comando "apagar" não existe.` antes da lista de comandos, porque a RF-20 pede o motivo. Sem comando, a CLI mostra só a lista.
+  - O plano não dava o texto para argumento a mais. Ficou `Erro: O comando concluir aceita só um argumento.`.
+  - Um erro inesperado mostra `Erro: Erro interno.` e deixa um log, como na API.
+  - O Ctrl+C na pergunta vale como "não". Um script descartável, com um terminal simulado, provou que o Ctrl+C fecha o leitor, e o mesmo sinal da R-3 cancela a pergunta.
+  - Com a entrada fechada sem resposta, a saída tem `\r\n` antes de "Nada mudou.". É o readline que pula a linha quando cancela a pergunta, e o teste espera essa saída.
+- **Revisão humana:** o Arthur respondeu "Pode seguir até o final e fazer o commit inaugural", sem mudanças.
+- **Prova:** resumo do `npm run test` ao fim de cada tarefa. O `npm run typecheck` saiu com 0 nas duas.
+
+  ```text
+  tarefa 10: ℹ tests 91 · ℹ pass 91 · ℹ fail 0
+  tarefa 11: ℹ tests 94 · ℹ pass 94 · ℹ fail 0
+  ```
+
+  ```text
+  $ node readline-ctrl-c.mjs
+  {"terminal":true,"resposta":"cancelada (AbortError)"}
+  saida=0
+  ```
+
+  A rota DDD ficou completa: 14 paradas, em ordem e sem repetição. A última é `src/cli.ts:43:DDD-430: Duas bordas, um domínio`.
+
+### 2026-11-28 — `/implementar 001`, fatia 4: os dois canais e a conferência final
+- **Pedido:** "Pode seguir até o final e fazer o commit inaugural".
+- **O que a IA fez:**
+  - Tarefa 12: cinco testes novos em `src/cli.spec.ts`. A API roda no processo do teste, e a CLI roda num processo filho. Os dois canais só se encontram no arquivo temporário. Nenhum código de produção mudou.
+  - Tarefa 13: a IA conferiu a rota DDD, os critérios de aceite nos nomes dos testes e o uso real. Ela não achou lacuna, e nenhum código mudou.
+- **Onde a IA ajustou o plano:**
+  - No teste do CA-27, a API lê o arquivo antes da gravação da CLI. Assim, o teste falha se a API guardar uma cópia na memória.
+  - No teste do CA-25, o primeiro servidor fecha, e um servidor novo sobe sobre o mesmo arquivo. O teste cobre os dois casos do critério: a CLI termina e a API reinicia.
+  - O CA-22 aparece só no nome do grupo `CLI, sem a API no ar (CA-22)`, e não no nome de um teste. Todos os testes desse grupo rodam a CLI sem a API.
+  - O uso real usou o arquivo padrão, `data/tarefas.json`, sem `TAREFAS_ARQUIVO`. Assim, ele prova que a API e a CLI acham o mesmo arquivo sem configuração.
+- **Commit inaugural:** a pedido do Arthur, as 13 tarefas entram num commit só, o primeiro do repositório. O `tasks.md` previa um commit por tarefa e agora registra essa decisão. O hook de pré-commit roda o typecheck e os testes antes do commit. O identificador do commit não está aqui, porque este diário entra no próprio commit.
+- **Revisão humana:** o Arthur pediu para seguir sem parar. A revisão desta fatia acontece depois do commit.
+- **Prova:** resumo do `npm run test` ao fim de cada tarefa. O `npm run typecheck` saiu com 0 nas duas.
+
+  ```text
+  tarefa 12: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 13: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  ```
+
+  Os testes novos da tarefa 12:
+
+  ```text
+  ✔ CA-21: a tarefa criada por um canal aparece na listagem seguinte do outro
+  ✔ CA-21: a tarefa concluída por um canal aparece concluída na listagem seguinte do outro
+  ✔ CA-21: a tarefa removida por um canal some da listagem seguinte do outro
+  ✔ CA-25: depois que a CLI termina e a API reinicia, um servidor novo sobre o mesmo arquivo lista as mesmas tarefas
+  ✔ CA-27: a CLI cria uma tarefa com a API no ar, depois a API cria outra, e as duas ficam
+  ```
+
+  A rota DDD completa. Sem commit, o `git grep` só vê os arquivos com `--untracked`.
+
+  ```text
+  $ git grep --untracked -n -E -o "DDD-[0-9]{3}: [^.]*" -- src | sort -t: -k3
+  src/domain/tarefa.ts:3:DDD-110: Linguagem ubíqua
+  src/domain/tarefa.ts:6:DDD-120: Objeto de valor
+  src/domain/tarefa.ts:24:DDD-130: Entidade
+  src/domain/erros.ts:3:DDD-140: Erro de domínio
+  src/store/repositorio.ts:4:DDD-210: Repositório
+  src/store/repositorio.ts:7:DDD-220: Identidade dada pelo repositório
+  src/store/repositorio-em-arquivo.ts:15:DDD-230: Implementação trocável
+  src/service/tarefas.ts:7:DDD-310: Serviço de aplicação
+  src/controllers/tarefas.ts:44:DDD-410: Validação na fronteira
+  src/controllers/tarefas.ts:84:DDD-420: Tradução de erro na borda
+  src/cli.ts:43:DDD-430: Duas bordas, um domínio
+  src/index.ts:5:DDD-510: Montagem
+  src/service/tarefas.spec.ts:8:DDD-610: Teste como especificação
+  src/store/repositorio.contrato.ts:6:DDD-620: Teste de contrato
+  ```
+
+  Os critérios nos nomes dos testes e dos grupos vão do CA-1 ao CA-30, menos o CA-28. A tarefa 9 prova o CA-28 com o `git check-ignore`.
+
+  O uso real, com `npm run dev` em segundo plano. A resposta `s` veio por um pipe, porque a IA não usa o teclado. As linhas de cabeçalho do `npm` saíram do trecho, e os dois comandos da CLI saíram com 0.
+
+  ```text
+  $ npm run dev
+  {
+    mensagem: 'API no ar.',
+    content: {
+      url: 'http://localhost:3000/tarefas',
+      arquivo: 'C:\\...\\notas-api\\data\\tarefas.json'
+    }
+  }
+  $ npm run cli -- criar Comprar pão
+  Criada: #1 [aberta] Comprar pão
+  $ curl http://localhost:3000/tarefas
+  [{"id":1,"titulo":"Comprar pão","situacao":"open"}]
+  $ printf 's\n' | npm run cli -- remover 1
+  Remover #1 "Comprar pão"? (s/N) Removida: #1 Comprar pão
+  $ curl http://localhost:3000/tarefas
+  []
+  $ cat data/tarefas.json
+  {
+    "proximoId": 2,
+    "tarefas": []
+  }
+  ```
+
+  Depois, a IA encerrou a árvore de processos da API com `taskkill /T /F`, e a porta 3000 ficou livre. Ela também apagou a pasta `data/`, que o uso real criou.
+
+## Ideias de cena
+- A memória do projeto: o que a IA lê antes de cada conversa (`CLAUDE.md`) e a regra que só vale numa pasta (`paths:`).
+- A rota no terminal: o `git grep` listando as paradas em ordem.
+- A IA apontando um problema no pedido e o humano decidindo.
+- O hook que disparou sem commit: sondas inofensivas, com um teste vermelho, até achar a causa.
+- Os dois canais num teste só: a API no processo do teste, a CLI num processo filho, e o arquivo como único ponto de encontro.
