@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>notas-api · página de teste da API</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/pagina.js"></script>
+</head>
+<body>
+  <div class="decoracao" aria-hidden="true">
+    <span class="decoracao__ponto"></span>
+    <span class="decoracao__ponto"></span>
+    <span class="decoracao__ponto"></span>
+    <span class="decoracao__ponto"></span>
+    <span class="decoracao__ponto"></span>
+    <span class="decoracao__ponto"></span>
+    <span class="decoracao__orbita"></span>
+  </div>
+
+  <header class="barra">
+    <h1 class="barra__titulo">notas-api</h1>
+    <p class="barra__subtitulo">Página de teste da API</p>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao" aria-labelledby="titulo-tarefas">
+      <p class="rotulo">Tarefas</p>
+      <h2 class="titulo-secao" id="titulo-tarefas" tabindex="-1">Suas tarefas</h2>
+
+      <form class="formulario" data-acao="criar">
+        <label class="campo__rotulo" for="titulo">Título da tarefa</label>
+        <div class="formulario__linha">
+          <input class="campo" id="titulo" name="titulo" type="text" autocomplete="off">
+          <button class="botao botao--primario" type="submit">Criar</button>
+        </div>
+      </form>
+
+      <div class="filtros" role="group" aria-label="Filtro da lista">
+        <button class="pilula" type="button" data-acao="listar" data-filtro="all" aria-pressed="true">Todas</button>
+        <button class="pilula" type="button" data-acao="listar" data-filtro="open" aria-pressed="false">Abertas</button>
+        <button class="pilula" type="button" data-acao="listar" data-filtro="done" aria-pressed="false">Concluídas</button>
+        <button class="botao botao--secundario" type="button" data-acao="atualizar">Atualizar</button>
+      </div>
+
+      <p class="aviso" id="aviso" aria-live="polite"></p>
+      <ul class="lista" id="lista"></ul>
+
+      <div class="livres">
+        <h3 class="livres__titulo">Campos livres</h3>
+        <p class="texto-apoio">Envie qualquer valor e veja a resposta da API.</p>
+
+        <form class="formulario" data-acao="idLivre">
+          <label class="campo__rotulo" for="id-livre">Identificador</label>
+          <div class="formulario__linha">
+            <input class="campo" id="id-livre" name="id" type="text" autocomplete="off">
+            <button class="botao botao--secundario" type="submit" value="concluir">Concluir</button>
+            <button class="botao botao--perigo" type="submit" value="remover">Remover</button>
+          </div>
+        </form>
+
+        <form class="formulario" data-acao="listarLivre">
+          <label class="campo__rotulo" for="filtro-livre">Filtro</label>
+          <div class="formulario__linha">
+            <input class="campo" id="filtro-livre" name="filtro" type="text" autocomplete="off">
+            <button class="botao botao--secundario" type="submit">Listar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-painel">
+      <div class="cartao__cabecalho">
+        <div>
+          <p class="rotulo">Pedidos</p>
+          <h2 class="titulo-secao" id="titulo-painel">Painel de pedidos</h2>
+        </div>
+        <button class="botao botao--secundario" type="button" data-acao="limparPainel">Limpar</button>
+      </div>
+      <div class="painel" id="painel"></div>
+    </section>
+  </main>
+
+  <dialog class="confirmacao" id="confirmacao" aria-labelledby="texto-confirmacao">
+    <p class="confirmacao__texto" id="texto-confirmacao"></p>
+    <div class="confirmacao__acoes">
+      <button class="botao botao--secundario" type="button" data-acao="desistirDaRemocao" autofocus>Cancelar</button>
+      <button class="botao botao--perigo" type="button" data-acao="confirmarRemocao">Remover</button>
+    </div>
+  </dialog>
+</body>
+</html>

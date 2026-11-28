@@ -10,6 +10,7 @@ import {
   removerTarefa,
   type DependenciasDoServico,
 } from '../service/tarefas.js'
+import { entregarArquivoDaPagina } from './pagina.js'
 
 type Falha = { status: number; erro: string; mensagem: string }
 
@@ -77,6 +78,8 @@ async function atender(pedido: IncomingMessage, resposta: ServerResponse, { repo
     resposta.writeHead(204).end()
     return
   }
+
+  if (pedido.method === 'GET' && (await entregarArquivoDaPagina(pathname, resposta))) return
 
   throw new RotaNaoEncontrada(pedido.method ?? '', pathname)
 }

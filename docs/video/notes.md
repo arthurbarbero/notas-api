@@ -651,6 +651,191 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
   - R-4: os cinco selos responderam 200 no shields.io, e o ícone do zod existe.
   - Capa escura: as quatro quinas ficaram com `#0D1017`, a um nível de `#0D1117` por causa da compressão. Nas caixas de 120 px dos cantos, o brilho máximo caiu de 255 para 59 a 62. Fora dos cantos, a diferença média para a original é de 0,68 por canal (CA-2).
 
+### 2026-11-28 — `/especificar`: página de teste da API (spec 003)
+- **Pedido:** `/especificar` de uma página simples e bem estilizada para testar a API de forma interativa. O visual segue o site de uma empresa, com azul bebê neon no lugar do rosa. O nome da empresa não pode aparecer no repositório. O topo da spec guarda o texto do pedido, com o nome trocado por colchetes.
+- **O que a IA fez:** leu a constituição, as specs 001 e 002, as rotas em `src/controllers/tarefas.ts` e o serviço. Abriu o site de referência no navegador e tirou a identidade dos estilos calculados: fontes, cores, cantos e sombras. Fez 4 perguntas e escreveu `specs/003-pagina-de-teste-da-api/spec.md`. A spec tem 12 termos, 10 histórias de usuário, 27 requisitos e 35 critérios de aceite em EARS. Ela tem 9 itens fora do escopo e nenhuma pergunta que impeça o `/planejar`.
+- **Onde a IA questionou o pedido:**
+  - A API não manda liberação de CORS, e hoje `GET /` responde 404. Uma página aberta direto do disco não lê as respostas da API.
+  - Azul bebê sobre branco tem contraste de 1,71:1, e o mínimo para texto é 4,5:1. Sobre o cinza escuro da referência, o contraste é de 9,25:1.
+  - Se a página conferir o título antes de enviar, a regra fica em dois lugares, e o erro 400 da API some da página.
+  - "Testar a API" cabia em três formatos: tela de tarefas, console de rotas ou os dois juntos.
+- **Decisões do Arthur antes da escrita** (as quatro iguais à recomendação da IA):
+  - Tela de tarefas, painel de pedidos e campos livres para ver os erros da API.
+  - A API entrega a página em `http://localhost:3000/`, sem liberação de CORS.
+  - Fundo escuro.
+  - A página não confere dado, e a API decide.
+- **Inferências da IA, abertas na revisão:** confirmação antes de remover (princípio 8), filtro nos campos livres, página sem internet, largura mínima de 680 px e acessibilidade.
+- **O nome da empresa fora do repositório:** o navegador da IA gravou duas capturas de tela na raiz do repositório e registros na pasta `.playwright-mcp/`. A IA apagou as capturas e a pasta antes de escrever a spec. O nome também ficou fora deste diário.
+- **Revisão humana:** o Arthur seguiu para o `/planejar` sem mudar a spec. O plano trata as inferências como aceitas e as lista para confirmação (ponto 8 do plano).
+- **Prova:** a mesma conferência das specs 001 e 002, mais a busca pelo nome da empresa, sem diferenciar maiúscula de minúscula.
+
+  ```text
+  HU: 10
+  RF: 27
+  CA: 35
+  CA sem "Quando": 0
+  RF sem CA: nenhum
+  Termos: 12
+  Fora do escopo: 9
+  Frases com mais de 25 palavras: 0
+  --- busca pelo nome da empresa (sem diferenciar maiúscula) ---
+  arquivos: nenhuma ocorrência
+  mensagens de commit com o nome: 0
+  ```
+
+  O contraste veio da fórmula do WCAG 2, com `#89CFF0`, um azul bebê comum:
+
+  ```text
+  1.71:1  azul bebê sobre branco (#89CFF0 / #FFFFFF)
+  9.25:1  azul bebê sobre o cinza escuro da referência (#89CFF0 / #222225)
+  4.28:1  rosa da referência sobre branco (#E71D85 / #FFFFFF)
+  ```
+
+### 2026-11-28 — `/planejar`: plano da spec 003
+- **Pedido:** `/planejar 003`.
+- **O que a IA fez:** leu a spec 003, a constituição, o plano da 001 e a borda HTTP. Testou com scripts descartáveis, fora do repositório, a função do Node que apaga tipos, o DOM no typecheck, as travas do `tsconfig.json`, o peso e a licença das fontes e o contraste das cores. Gerou uma página de amostras com 3 tons de azul e 2 forças de brilho e a conferiu no navegador. Fez 4 perguntas e escreveu `specs/003-pagina-de-teste-da-api/plan.md`, com 24 decisões, 10 riscos e a parada DDD-440, "Linguagem publicada".
+- **Onde a IA questionou o pedido:**
+  - O navegador só executa JavaScript, e a constituição pede TypeScript estrito. O TypeScript 7 não tem API estável para traduzir código, e o esbuild só existe como dependência do tsx.
+  - A função do Node que apaga tipos, `stripTypeScriptTypes`, é experimental e pede o Node 22.13. O plano da 002 promete o Node 22.
+  - Sem a trava `verbatimModuleSyntax`, um import de tipo sem `type` passa no typecheck e quebra só no navegador.
+  - O vermelho de erro da referência dá 3,62:1 no cartão e reprova no contraste.
+  - A ligação com o DOM não roda no `node:test` sem uma biblioteca de DOM, e essa biblioteca mudaria a stack obrigatória.
+- **Decisões do Arthur:**
+  - Tom: no diálogo, o B, que a IA recomendou; depois, numa mensagem, "Pode ser o A". O plano usa o A, `#89CFF0`.
+  - Brilho forte no botão principal, no foco e no filtro ativo, com o título no médio. Igual à recomendação.
+  - A API apaga os tipos com `stripTypeScriptTypes`. Igual à recomendação.
+  - Fontes no repositório, com a licença SIL OFL 1.1. Igual à recomendação.
+- **O nome da empresa fora do repositório:** o navegador da IA gravou de novo uma captura na raiz e registros em `.playwright-mcp/`. A IA apagou os dois, e o plano lembra o cuidado para o `/implementar` (R-6).
+- **Revisão humana:** o Arthur respondeu aos quatro pontos abertos.
+  - `CLAUDE.md`: "OK". A mudança entra junto com a pasta `src/pagina/`, no `/implementar`.
+  - Ligação com o DOM: "Vai ficar sem teste mesmo."
+  - Aviso experimental: "Pode esconder o risco." Os scripts `dev` e `test` ganham `--disable-warning=ExperimentalWarning`. A IA tinha recomendado deixar o aviso visível.
+  - Node: "Muda para a 22.13 então se for necessário." A IA trocou para 22.13 o plano e as tarefas da 002 e avisou a sessão da 002 por mensagem.
+  - A prova de que o `node --test` também esconde o aviso, com um teste descartável:
+
+    ```text
+    $ node --import tsx --test aviso.spec.ts
+    (node:28524) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+    ℹ tests 1 · ℹ pass 1 · ℹ fail 0
+    $ node --disable-warning=ExperimentalWarning --import tsx --test aviso.spec.ts
+    ℹ tests 1 · ℹ pass 1 · ℹ fail 0
+    ```
+- **Prova** (scripts na pasta temporária da sessão, não guardados):
+
+  ```text
+  $ node apagar-tipos.mjs
+  versao=v24.14.1 tipo=function
+  type Pedido virou espaco: sim
+  enum: recusado (ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX)
+  (node:5824) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+  $ node provas-do-plano.mjs
+  primeira chamada: 43.1 ms
+  segunda chamada, 241 linhas: 4.4 ms
+  import de tipo sem "type": SyntaxError: The requested module './cliente.js' does not provide an export named 'Registro'
+  node --check pagina.js: saida=0
+  node --check com erro de sintaxe: saida=1
+  $ node node_modules/typescript/bin/tsc --noEmit -p . --verbatimModuleSyntax --erasableSyntaxOnly
+  saida=0
+  ```
+
+  Conferência do plano por script: `seções: 1 2 3 4 5 6 7`, `decisões: 24`, `riscos: 10`, `CA sem teste: nenhum` e `frases com mais de 25 palavras: 0`. A busca pelo nome da empresa não achou nada no repositório.
+
+### 2026-11-28 — `/tarefas`: tarefas da spec 003
+- **Pedido:** `/tarefas 003`.
+- **O que a IA fez:** leu a spec, o plano, as tarefas da 001 e a decisão de worktree da 002. Conferiu que o `.claude/`, o `CLAUDE.md` e o diário estão no `main`, e por isso uma sessão aberta no worktree tem o hook e as skills. Criou `specs/003-pagina-de-teste-da-api/tasks.md` com 11 tarefas, todas ⬜. Cada tarefa tem arquivos, critério de pronto, dependências e título de commit.
+- **Onde a IA ajustou a ordem do plano:**
+  - A tarefa 1 cria o worktree e a branch `feat/pagina-de-teste`, como na 002. Da tarefa 2 em diante, o `/implementar 003` roda numa sessão aberta no worktree, para o hook de pré-commit conferir o código certo.
+  - O HTML entra junto com a entrega pela API, na tarefa 8, porque é o teste da entrega que confere o HTML.
+  - O `/pagina.js` só entra na lista de caminhos na tarefa 9, junto com o `pagina.ts`. Antes disso, esse caminho daria erro 500.
+  - A mudança no `CLAUDE.md` entra na tarefa 10, quando a página já funciona.
+  - A tarefa 11 lembra o rebase se a 002 entrar antes no `main`: as duas frentes mexem no `package.json` e no diário.
+- **Revisão humana:** o Arthur seguiu para o `/implementar 003` sem mudar as tarefas e reforçou: "quero que cada commit seja feito a cada task".
+- **Prova:**
+
+  ```text
+  $ node conferir-tarefas.mjs tasks.md plan.md
+  legenda logo depois do título: true
+  tarefas: 11 | numeração 1..n: true
+  todas nascem ⬜: true
+  tarefa sem pronto, dependência ou commit: nenhuma
+  dependência para a frente: nenhuma
+  CA sem tarefa: nenhum
+  paradas DDD: 440 nas tarefas, 440 no plano, iguais: true
+  frases com mais de 25 palavras: 0
+  ```
+
+### 2026-11-28 — `/implementar 003`: página de teste da API
+- **Pedido:** "/implementar 003 - quero que cada commit seja feito a cada task hein". Depois da tarefa 1, a IA sugeriu uma sessão nova no worktree, e o Arthur respondeu: "Mas é pra continuar aqui mesmo, pode fazer todas tarefas".
+- **O que a IA fez:** as 11 tarefas, uma por commit, na branch `feat/pagina-de-teste`.
+  - Tarefas 2 e 3: as travas do `tsconfig.json` e o contrato da API, em `cliente.ts`, com a parada DDD-440.
+  - Tarefas 4 e 5: o estado e as ações, em `executar()`, e o desenho em HTML escapado, em `desenhar()`.
+  - Tarefas 6 e 7: as fontes com a licença OFL e o `estilo.css`, com o contraste conferido por teste.
+  - Tarefas 8 e 9: o `index.html`, a entrega pela API com a lista fixa de caminhos e a ligação com o navegador, em `pagina.ts`.
+  - Tarefa 10: o endereço da página no log de subida e as duas linhas do `CLAUDE.md`.
+  - Antes de cada commit, o typecheck e os testes rodaram no worktree, porque o hook de pré-commit desta sessão confere a pasta principal.
+- **Teste de mutação:** em cada tarefa com lógica, a IA estragou o código de propósito numa cópia descartável, uma mudança por vez. As 74 mudanças de comportamento fizeram algum teste falhar. Uma mutação que não mudava nada, o `trim()` de um texto JSON, ficou de fora da conta.
+- **Onde a IA ajustou o plano:**
+  - O `listar` só troca o filtro junto com a lista. A tabela de ações dizia que o filtro sempre mudava, e a lista antiga ficaria sob o filtro novo quando a API não responde (D-13). O plano registra o ajuste.
+  - A sessão da 002 avisou que a branch dela põe o `engines` no fim do `package.json`. A IA moveu o bloco para o mesmo lugar, com o mesmo texto, no commit da tarefa 2, que ainda não tinha sido enviado.
+  - A amostra aprovada no plano somava um `filter` sem efeito ao brilho do título. Lado a lado, as duas versões saíram iguais, e o CSS ficou só com o `text-shadow`.
+  - Cinco dos seis pontos da decoração e a órbita ficavam atrás dos cartões, que são opacos. Na tarefa 9, eles foram para o vão entre as colunas e para a faixa de baixo.
+  - O Esc do diálogo vira desistência pelo evento `close`. Cancelar o evento `cancel` deixaria o navegador forçar o fechamento com o estado ainda pedindo confirmação.
+  - O original da licença da Roboto Flex usa CRLF, e o git guarda LF. A mensagem do commit da tarefa 6 diz isso.
+- **Revisão humana:** o Arthur pediu um commit por tarefa e todas as tarefas nesta sessão. A revisão desta fase acontece no PR.
+- **Prova:** resumo do `npm test` ao fim de cada tarefa. O `npm run typecheck` saiu com 0 em todas.
+
+  ```text
+  tarefa 1:  ℹ tests 99  · ℹ pass 99  · ℹ fail 0
+  tarefa 2:  ℹ tests 99  · ℹ pass 99  · ℹ fail 0
+  tarefa 3:  ℹ tests 107 · ℹ pass 107 · ℹ fail 0
+  tarefa 4:  ℹ tests 125 · ℹ pass 125 · ℹ fail 0
+  tarefa 5:  ℹ tests 135 · ℹ pass 135 · ℹ fail 0
+  tarefa 6:  ℹ tests 135 · ℹ pass 135 · ℹ fail 0
+  tarefa 7:  ℹ tests 140 · ℹ pass 140 · ℹ fail 0
+  tarefa 8:  ℹ tests 147 · ℹ pass 147 · ℹ fail 0
+  tarefa 9:  ℹ tests 148 · ℹ pass 148 · ℹ fail 0
+  tarefa 10: ℹ tests 148 · ℹ pass 148 · ℹ fail 0
+  ```
+
+  A rota DDD, agora com 15 paradas:
+
+  ```text
+  $ git grep -n -E -o "DDD-[0-9]{3}: [^.]*" -- src | sort -t: -k3
+  src/domain/tarefa.ts:3:DDD-110: Linguagem ubíqua
+  src/domain/tarefa.ts:6:DDD-120: Objeto de valor
+  src/domain/tarefa.ts:24:DDD-130: Entidade
+  src/domain/erros.ts:3:DDD-140: Erro de domínio
+  src/store/repositorio.ts:4:DDD-210: Repositório
+  src/store/repositorio.ts:7:DDD-220: Identidade dada pelo repositório
+  src/store/repositorio-em-arquivo.ts:15:DDD-230: Implementação trocável
+  src/service/tarefas.ts:7:DDD-310: Serviço de aplicação
+  src/controllers/tarefas.ts:45:DDD-410: Validação na fronteira
+  src/controllers/tarefas.ts:87:DDD-420: Tradução de erro na borda
+  src/cli.ts:43:DDD-430: Duas bordas, um domínio
+  src/pagina/cliente.ts:1:DDD-440: Linguagem publicada
+  src/index.ts:5:DDD-510: Montagem
+  src/service/tarefas.spec.ts:8:DDD-610: Teste como especificação
+  src/store/repositorio.contrato.ts:6:DDD-620: Teste de contrato
+  ```
+
+  Os 49 testes `003/` citam CA-1, CA-3 a CA-26, CA-29, CA-31, CA-33 e CA-34. O CA-2 e o CA-30 são comandos. No CA-2, o `git diff --stat origin/main -- src/controllers/tarefas.spec.ts` saiu vazio. No CA-30, a busca pelo nome da empresa não achou nada nos arquivos nem nas mensagens de commit. CA-27, CA-28, CA-32 e CA-35 ficam sem teste automático, como o plano decide.
+
+  O log de subida, com `npm run dev` no ar e o arquivo de dados numa pasta temporária:
+
+  ```text
+  {
+    mensagem: 'API no ar.',
+    content: {
+      url: 'http://localhost:3000/tarefas',
+      pagina: 'http://localhost:3000/',
+      arquivo: 'C:/.../tarefas.json'
+    }
+  }
+  $ curl -s -o NUL -w "%{http_code} %{content_type}" http://localhost:3000/
+  200 text/html; charset=utf-8
+  ExperimentalWarning no log: não
+  ```
+
 ## Ideias de cena
 - A memória do projeto: o que a IA lê antes de cada conversa (`CLAUDE.md`) e a regra que só vale numa pasta (`paths:`).
 - A rota no terminal: o `git grep` listando as paradas em ordem.
@@ -660,3 +845,7 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
 - A IA propõe Docker e teste de README, e o humano corta: "É só um readme po".
 - A IA para e pede o aval do push, e o humano responde: "nao é para voce parar, implemente todas as tasks".
 - O humano corrige o fim do fluxo: o PR fecha a tarefa toda, e nada fica para depois dele.
+- A IA mede o contraste antes de recomendar o fundo: 1,71:1 sobre branco contra 9,25:1 sobre o escuro.
+- O humano escolhe a cor vendo as amostras e muda de ideia depois do diálogo: "Pode ser o A".
+- O teste de mutação: a IA estraga o código de propósito, e o teste certo fica vermelho.
+- A API entrega TypeScript ao navegador sem etapa de build: o Node apaga os tipos, e as linhas ficam no lugar.
