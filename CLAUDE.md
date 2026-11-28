@@ -9,7 +9,7 @@ API e CLI de notas, construídas com IA e usadas para ensinar DDD.
 - HTTP: servidor `node:http` (spec 001); axios como cliente, nos testes da API.
 
 ## Comandos
-- `npm run dev` — sobe a API em http://localhost:3000 (`tsx src/index.ts`).
+- `npm run dev` — sobe a API e a página em http://localhost:3000.
 - `npm run cli` — roda a CLI (`tsx src/cli.ts`).
 - `npm test` — roda os `src/**/*.spec.ts` com `node:test` + tsx.
 - `npm run typecheck` — confere os tipos sem gerar arquivo (`tsc --noEmit`).
@@ -19,6 +19,7 @@ API e CLI de notas, construídas com IA e usadas para ensinar DDD.
 - `src/store/` — persistência em memória, atrás de uma interface.
 - `src/service/` — regras de negócio.
 - `src/controllers/` — rotas HTTP.
+- `src/pagina/` — página de teste da API: HTML, CSS e TypeScript do navegador, entregues pela API.
 - `src/cli.ts` — linha de comando; `src/index.ts` — sobe a API.
 - `specs/` — artefatos do fluxo guiado por especificação (spec-driven).
 

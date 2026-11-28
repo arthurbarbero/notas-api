@@ -134,7 +134,7 @@
    - **Depende de:** 8.
    - **Commit:** `feat(pagina): ligação da página com o navegador`
 
-10. ⬜ **Montagem e memória do projeto**
+10. ✅ **Montagem e memória do projeto**
     - **Faz:** o log de subida ganha `pagina: 'http://localhost:3000/'` (seção 3 do plano). O `CLAUDE.md` ganha as duas linhas aprovadas na seção 7 do plano.
     - **Arquivos:** `src/index.ts` e `CLAUDE.md`.
     - **Pronto quando:**

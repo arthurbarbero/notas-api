@@ -8,5 +8,5 @@ const arquivo = process.env.TAREFAS_ARQUIVO || join(import.meta.dirname, '..', '
 const porta = 3000
 
 criarServidor({ repositorio: new RepositorioEmArquivo(arquivo) }).listen(porta, () => {
-  console.info({ mensagem: 'API no ar.', content: { url: `http://localhost:${porta}/tarefas`, arquivo } })
+  console.info({ mensagem: 'API no ar.', content: { url: `http://localhost:${porta}/tarefas`, pagina: `http://localhost:${porta}/`, arquivo } })
 })
