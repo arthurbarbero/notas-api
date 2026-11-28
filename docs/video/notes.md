@@ -475,6 +475,182 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
 
   Depois, a IA encerrou a árvore de processos da API com `taskkill /T /F`, e a porta 3000 ficou livre. Ela também apagou a pasta `data/`, que o uso real criou.
 
+### 2026-11-28 — `/especificar`: README profissional (spec 002)
+- **Pedido:** `/especificar Readme profissional: Quero um readme bonito e bem profissional, com aquelas imagens e tags, como executar o projeto e etc...`.
+- **O que a IA fez:** leu a constituição, a spec 001, o `package.json` e a raiz do repositório. Fez 4 perguntas e escreveu a primeira versão de `specs/002-readme-profissional/spec.md`, com 3 questões em aberto. Na revisão, aplicou as três respostas. A versão final tem 8 termos, 8 histórias de usuário, 20 requisitos e 19 critérios de aceite em EARS. Ela tem 3 itens fora do escopo e nenhuma questão em aberto.
+- **Onde a IA questionou o pedido:**
+  - "tags" foi lido como selos (em inglês, *badges*), sem pergunta.
+  - Um selo de "testes passando" pede integração contínua, e o repositório não tem. A spec só aceita selos com fatos que os arquivos do repositório confirmam.
+  - A constituição pede o Node 22, mas as provas da spec 001 rodaram no Node 24.14.1. O README promete uma versão mínima, e o CA-6 pede prova nela.
+  - O log de início da API mostra o caminho completo do arquivo de tarefas, com a pasta pessoal. A gravação do terminal não pode mostrar esse caminho (CA-17).
+- **Decisões do Arthur antes da escrita:**
+  - Idioma: português. Igual à recomendação da IA.
+  - Imagens: capa, diagrama das camadas e gravação do terminal.
+  - Seções: só as básicas. Para as quatro seções extras que a IA ofereceu, a resposta foi "nenhum desses.".
+  - Licença: MIT. A IA não recomendou nenhuma licença.
+- **Revisão humana:** o Arthur respondeu às três questões.
+  - "Ja tem sim, é o meu pessoal, pesquise." Depois do commit inaugural, o Arthur criou o repositório público e fez o push. A IA achou o repositório com o `gh`, na conta pessoal `arthurbarbero`.
+  - "A minha conta do github." O titular da licença MIT é a conta `arthurbarbero`. A IA tinha sugerido o nome do autor dos commits.
+  - "Pode citar o linkedin." O perfil do GitHub não tem esse link. A IA achou `linkedin.com/in/arthur-barbero` na memória que o Claude guarda de outro projeto pessoal do Arthur. A resposta não deu o nome, e a spec usa o nome do perfil do GitHub.
+  - O termo "Remoto" saiu da tabela, porque a spec não usa mais a palavra.
+- **Efeito na estrutura:** nenhum. A pasta `specs/002-readme-profissional/` segue o padrão da 001.
+- **Prova:** a mesma conferência da spec 001, com 20 requisitos.
+
+  ```text
+  HU: 8
+  RF: 20
+  CA: 19
+  CA sem "Quando": 0
+  RF sem CA: (fim)
+  Frases com mais de 25 palavras: 0
+  ```
+
+  O `gh repo view` mostrou o repositório público, criado em 2026-11-28 às 15:41 UTC. O `main` de lá é o commit inaugural da máquina:
+
+  ```text
+  $ git ls-remote https://github.com/arthurbarbero/notas-api.git
+  1499882b41f1f83194feebb43610ed42787987cc	HEAD
+  1499882b41f1f83194feebb43610ed42787987cc	refs/heads/main
+  ```
+
+### 2026-11-28 — `/planejar`: plano da spec 002
+- **Pedido:** `/planejar 002`.
+- **O que a IA fez:** leu a spec 002, a constituição e o plano da 001. Conferiu no código as rotas, a lista de comandos, a porta, a variável do arquivo e os imports. Um agente leu a documentação do GitHub, do Mermaid, do VHS e do shields.io. A primeira versão de `specs/002-readme-profissional/plan.md` tinha 18 decisões, com Docker, gravação pelo VHS, teste automático do README e prova no Node 22 num contêiner.
+- **Onde a IA apontou problemas:**
+  - A documentação do GitHub não diz se a troca da capa segue o tema do GitHub ou o do sistema. Por isso, cada capa tem fundo opaco e fica legível nos dois temas.
+  - O hook de pré-commit roda o npm em `CLAUDE_PROJECT_DIR`. Um commit num worktree, feito desta sessão, seria conferido contra a pasta principal.
+  - Gerador de imagem costuma errar letra e acento. O prompt da capa pede os textos exatos, e o Arthur confere a grafia.
+- **Revisão humana** (o humano corta o tamanho do plano, boa cena para o vídeo):
+  - Docker e gravação: "não, pra que tu quer isso? eu não pedi pra tu gravar nada ainda. É só um readme po". A IA passou a mandar o prompt das imagens, e o Arthur faz as imagens por fora.
+  - Teste do README: "Não quero teste em README não". O plano ficou sem teste novo.
+  - Aprovados: `engines` e `license` no `package.json`, o `LICENSE` em inglês e a direção da capa. Para o worktree, a resposta foi "Worktree sempre".
+  - A versão final tem 13 decisões e 7 riscos. A gravação voltou a usar "Comprar pão", porque quem digita é o Arthur.
+  - As capas: o Arthur gerou as duas no Gemini, com o prompt do plano. A IA conferiu os dois textos, o tamanho e o contraste, e todos estavam certos. Ela achou cantos brancos fora da borda arredondada. Na capa escura, esses cantos aparecem no tema escuro do GitHub, e o `/implementar` os pinta com a cor da página.
+- **Prova:** os imports de `src/`, que dão as sete setas do diagrama:
+
+  ```text
+  src/controllers/tarefas.ts ->../domain/erros.js ../domain/tarefa.js ../service/tarefas.js
+  src/cli.ts ->./domain/erros.js ./domain/tarefa.js ./service/tarefas.js ./store/repositorio-em-arquivo.js
+  src/service/tarefas.ts ->../domain/erros.js ../domain/tarefa.js ../store/repositorio.js
+  src/store/repositorio.ts ->../domain/tarefa.js
+  ```
+
+  As versões de Node que as dependências pedem:
+
+  ```text
+  typescript 7.0.2 engines= {"node":">=16.20.0"} optional= 20
+  tsx 4.23.15 engines= {"node":">=18.0.0"} optional= 1
+  zod 4.6.7 engines= null optional= 0
+  axios 1.21.1 engines= null optional= 0
+  esbuild 0.28.2 engines= {"node":">=18"} optional= 26
+  ```
+
+  As capas, lidas pixel a pixel. O contraste usa a fórmula do WCAG 2, e o mínimo para texto é 4,5:1:
+
+  ```text
+  escura 3168x1344 | cantos: #FFFFFD #FFFFFF #FDFFFE #FDFDFD | fundo: #1D2027 | titulo: #F7FAFF contraste 15.58:1 | frase: #99A0A8 contraste 6.17:1
+  clara 3168x1344 | cantos: #FEFFFF #FFFFFF #FDFFFE #FCFCFA | fundo: #F2F5FA | titulo: #10131A contraste 17:1 | frase: #292E32 contraste 12.55:1
+  ```
+
+### 2026-11-28 — `/tarefas`: tarefas da spec 002
+- **Pedido:** `/tarefas 002`.
+- **O que a IA fez:** leu a spec e o plano da 002 e escreveu `specs/002-readme-profissional/tasks.md`, com 6 tarefas: worktree e documentos, licença e `package.json`, capas, README, diário e PR, e gravação. Cada tarefa cita os critérios que prova, e os 19 aparecem em pelo menos uma.
+- **Pontos de atenção nas tarefas:**
+  - O hook confere a pasta da sessão, e não o worktree. Por isso, cada tarefa roda o typecheck e os testes no próprio worktree, antes do commit.
+  - O diário da pasta principal tem episódios de outras frentes. O primeiro commit da branch leva só os da 002.
+  - O texto da MIT vem do `gh api licenses/mit`, com o ano e o titular trocados.
+  - Depois do merge, o `git pull` na pasta principal para por causa das mudanças sem commit. O Arthur decide como limpar.
+  - A gravação depende do GIF do Arthur e pode entrar depois do PR.
+- **Revisão humana:**
+  - Node: "Muda para a 22.13 então se for necessário." O pedido veio de outra frente do projeto, que usa o `stripTypeScriptTypes` do Node. A função entrou no Node 22.13 (`@types/node/module.d.ts:317`).
+  - Outra sessão do Claude, em paralelo, trocou o Node 22 por 22.13 no plano e nas tarefas 2 e 4.
+  - O Arthur seguiu para o `/implementar 002` e reforçou o commit por tarefa: "quero que cada commit seja feito a cada task hein".
+- **Prova:** a conferência das tarefas.
+
+  ```text
+  Tarefas: 6
+  Status: 1. ⬜ 2. ⬜ 3. ⬜ 4. ⬜ 5. ⬜ 6. ⬜
+  CA sem tarefa: (fim)
+  Frases com mais de 25 palavras: 0
+  ```
+
+### 2026-11-28 — `/implementar 002`: licença, capas e README
+- **Pedido:** `/implementar 002 - quero que cada commit seja feito a cada task hein`.
+- **O que a IA fez:** implementou as tarefas 1 a 5 no worktree `notas-api-readme-profissional`, na branch `docs/readme-profissional`. Cada tarefa tem o seu commit.
+  - Tarefa 1: criou o worktree a partir de `origin/main` e levou para a branch a spec, o plano, as tarefas e os episódios da 002.
+  - Tarefa 2: criou o `LICENSE` com o texto oficial da MIT e pôs `license` e `engines` no `package.json`.
+  - Tarefa 3: copiou as duas capas para `docs/readme/`. Na capa escura, um script do PowerShell pintou os quatro cantos com `#0D1117`.
+  - Tarefa 4: escreveu o `README.md`, com capa, selos, descrição, ferramentas, instalação, execução, testes, estrutura, licença e autoria.
+  - Tarefa 5: este episódio, o push da branch e o PR #2. O último commit fecha a tarefa 5 e tira a gravação da spec, do plano e das tarefas. O merge do PR #2 fecha a spec 002.
+- **Onde a IA ajustou o plano:**
+  - `TAREFAS_ARQUIVO`: o plano punha a variável na mesma linha do `npm run dev`. O README manda definir a variável em cada terminal, porque a API e a CLI rodam em terminais separados.
+  - PowerShell: o exemplo usa `$env:TEMP`, e não `C:\temp`. A pasta temporária existe em todo Windows, e o projeto criaria `C:\temp` na raiz do disco.
+  - A primeira frase do README também explica a sigla API, como já explicava a CLI (CA-18).
+  - R-6: o plano previa uma sessão nova, aberta no worktree. A mesma sessão seguiu, e cada tarefa rodou o typecheck e os testes no worktree, antes do commit.
+  - Capa escura: a edição deixaria inválida a assinatura do manifesto C2PA do Google (credencial de conteúdo). Por isso, o manifesto saiu da capa escura. A capa clara mantém o dela.
+- **Revisão humana:**
+  - O pedido já trazia a regra de um commit por tarefa, e cada tarefa tem o seu.
+  - Depois da tarefa 4, a IA parou para pedir o aval do push, como dizia o plano (D-13). O Arthur respondeu: "Não entendi, nao é para voce parar, implemente todas as tasks".
+  - Com o PR aberto, a IA deixou a tarefa 5 em andamento até o merge e a tarefa 6 à espera do GIF. O Arthur corrigiu: "o PR fecha a tarefa toda, se ainda tem tópicos a serem feitos então não está terminado".
+  - Sobre a gravação: "Não vou fazer o 6, pode deixar sem fazer". A gravação saiu do escopo (HU-2, RF-5, CA-4 e CA-5).
+  - O Arthur aprovou o PR (CA-1, CA-2, CA-18, CA-19) e pediu o merge.
+- **Prova:** o typecheck saiu com 0 nas cinco tarefas. O resumo do `npm test`, rodado no worktree antes de cada commit:
+
+  ```text
+  tarefa 1: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 2: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 3: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 4: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  tarefa 5: ℹ tests 99 · ℹ pass 99 · ℹ fail 0
+  ```
+
+  Os commits das tarefas 1 a 4. O da tarefa 5 é o que traz este episódio.
+
+  ```text
+  $ git log --oneline origin/main..HEAD
+  66757c0 docs: README do projeto
+  395ece2 docs: capas do README
+  1031558 chore: licença MIT e versão mínima do Node
+  127714f docs: spec, plano e tarefas do README (spec 002)
+  ```
+
+  A conferência do README, por um script na pasta temporária da sessão, fora do repositório. Trechos da saída:
+
+  ```text
+  --- CA-3: selos e fontes ---
+  selo: Node.js = 22.13+ (cor 5FA04E)
+  selo: TypeScript = 7 (cor 3178C6)
+  selo: zod = 4 (cor 3E67B1)
+  selo: testes = node:test (cor 5FA04E)
+  selo: licença = MIT (cor yellow)
+  selos dinâmicos: 0
+  --- CA-9: bloco de uso contra a saída da CLI ---
+  igual: true
+  --- CA-13 e CA-14: caminhos relativos ---
+  docs/readme/capa-escura.jpg: existe
+  docs/readme/capa-clara.jpg: existe
+  LICENSE: existe
+  specs/001-gerenciamento-de-tarefas/plan.md#3-contratos: existe, âncora #3-contratos existe
+  --- CA-16: texto alternativo e diagrama ---
+  imagens: 6 | sem alt: 0
+  --- CA-17: dados pessoais ---
+  e-mails: []
+  caminhos pessoais: []
+  --- CA-18: frases com mais de 25 palavras, fora de código ---
+  frases: 60 | longas: nenhuma
+  --- CA-19: autoria ---
+  links do LinkedIn: [ 'https://www.linkedin.com/in/arthur-barbero' ]
+  ```
+
+  As oito entradas da árvore de pastas aparecem no README e existem no repositório (CA-13). As outras provas rodaram nas tarefas 2 a 4:
+  - CA-6: num clone novo do GitHub, numa pasta temporária, com os commits da branch, o `npm ci` saiu com 0 e sem aviso. Com `npm run dev`, `GET /tarefas` respondeu 200 e `[]`, no Node 24.14.1. O Node 22.13 fica sem prova (R-3).
+  - CA-7: a tabela de rotas bate com `src/controllers/tarefas.ts:50-81`.
+  - CA-10: no Git Bash e no PowerShell, com o exemplo do README, a CLI criou a tarefa #1 no arquivo novo. Depois, `GET /tarefas` mostrou a mesma tarefa.
+  - CA-12: as sete setas do diagrama são imports de `src/`, e o domínio não importa nenhuma outra camada.
+  - CA-15: o `LICENSE` difere do texto do `gh api licenses/mit` só na linha `Copyright (c) 2026 arthurbarbero`.
+  - R-4: os cinco selos responderam 200 no shields.io, e o ícone do zod existe.
+  - Capa escura: as quatro quinas ficaram com `#0D1017`, a um nível de `#0D1117` por causa da compressão. Nas caixas de 120 px dos cantos, o brilho máximo caiu de 255 para 59 a 62. Fora dos cantos, a diferença média para a original é de 0,68 por canal (CA-2).
+
 ### 2026-11-28 — `/especificar`: página de teste da API (spec 003)
 - **Pedido:** `/especificar` de uma página simples e bem estilizada para testar a API de forma interativa. O visual segue o site de uma empresa, com azul bebê neon no lugar do rosa. O nome da empresa não pode aparecer no repositório. O topo da spec guarda o texto do pedido, com o nome trocado por colchetes.
 - **O que a IA fez:** leu a constituição, as specs 001 e 002, as rotas em `src/controllers/tarefas.ts` e o serviço. Abriu o site de referência no navegador e tirou a identidade dos estilos calculados: fontes, cores, cantos e sombras. Fez 4 perguntas e escreveu `specs/003-pagina-de-teste-da-api/spec.md`. A spec tem 12 termos, 10 histórias de usuário, 27 requisitos e 35 critérios de aceite em EARS. Ela tem 9 itens fora do escopo e nenhuma pergunta que impeça o `/planejar`.
@@ -666,6 +842,9 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
 - A IA apontando um problema no pedido e o humano decidindo.
 - O hook que disparou sem commit: sondas inofensivas, com um teste vermelho, até achar a causa.
 - Os dois canais num teste só: a API no processo do teste, a CLI num processo filho, e o arquivo como único ponto de encontro.
+- A IA propõe Docker e teste de README, e o humano corta: "É só um readme po".
+- A IA para e pede o aval do push, e o humano responde: "nao é para voce parar, implemente todas as tasks".
+- O humano corrige o fim do fluxo: o PR fecha a tarefa toda, e nada fica para depois dele.
 - A IA mede o contraste antes de recomendar o fundo: 1,71:1 sobre branco contra 9,25:1 sobre o escuro.
 - O humano escolhe a cor vendo as amostras e muda de ideia depois do diálogo: "Pode ser o A".
 - O teste de mutação: a IA estraga o código de propósito, e o teste certo fica vermelho.
