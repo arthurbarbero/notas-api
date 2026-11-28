@@ -33,7 +33,7 @@ Fatos de hoje que o README precisa respeitar:
 ## 2. Histórias de usuário (HU)
 
 - **HU-1.** Como pessoa que chega ao repositório, quero ver de relance o que é o projeto e suas ferramentas, para decidir se continuo lendo.
-- **HU-2.** Como pessoa que avalia o projeto, quero ver a API e a CLI em uso sem instalar nada, para entender o resultado em poucos segundos.
+- **HU-2.** ~~Como pessoa que avalia o projeto, quero ver a API e a CLI em uso sem instalar nada, para entender o resultado em poucos segundos.~~ Fora do escopo (seção 5).
 - **HU-3.** Como pessoa desenvolvedora, quero passos claros para instalar e executar a API e a CLI, para ver o projeto funcionar na minha máquina.
 - **HU-4.** Como pessoa desenvolvedora, quero saber como rodar os testes e a conferência de tipos, para confirmar que o projeto está saudável antes de mudar algo.
 - **HU-5.** Como pessoa que estuda o código, quero ver as camadas e as pastas, para saber por onde começar a leitura.
@@ -50,7 +50,7 @@ Fatos de hoje que o README precisa respeitar:
 - **RF-4.** O README diz o que o projeto é e para que serve. O projeto é uma API HTTP e uma CLI de tarefas, construídas com IA e usadas para ensinar DDD.
 
 ### Uso
-- **RF-5.** O README tem uma gravação do terminal, feita de uma execução real, com até 30 segundos. Nela, a CLI cria uma tarefa, o curl mostra a mesma tarefa pela API, e a CLI remove a tarefa depois da confirmação.
+- **RF-5.** ~~O README tem uma gravação do terminal, feita de uma execução real, com até 30 segundos. Nela, a CLI cria uma tarefa, o curl mostra a mesma tarefa pela API, e a CLI remove a tarefa depois da confirmação.~~ Fora do escopo (seção 5).
 - **RF-6.** O README lista os pré-requisitos, com a versão mínima de cada ferramenta.
 - **RF-7.** O README dá os passos para instalar o projeto a partir de uma cópia do repositório do GitHub.
 - **RF-8.** O README mostra como subir a API e em que endereço ela responde. Ele lista as quatro rotas, cada uma com uma frase, e aponta para o plano da spec 001, que tem o contrato completo.
@@ -81,12 +81,12 @@ Formato EARS (em inglês *Easy Approach to Requirements Syntax*, um modelo de fr
 
 ### Apresentação
 - **CA-1** (RF-1, RF-2, RF-3, RF-4). Quando a pessoa abre a página do repositório, o README aparece em português e começa pela capa, pelos selos e pela descrição do projeto.
-- **CA-2** (RF-2, RF-5, RF-12). Quando a pessoa troca o tema entre claro e escuro, a capa, a gravação e o diagrama continuam legíveis.
+- **CA-2** (RF-2, RF-12). Quando a pessoa troca o tema entre claro e escuro, a capa e o diagrama continuam legíveis.
 - **CA-3** (RF-3). Quando um selo mostra uma versão ou a licença, o mesmo valor aparece nos arquivos do repositório, e nenhum selo depende de integração contínua.
 
 ### Uso
-- **CA-4** (RF-5). Quando a gravação roda, a CLI cria uma tarefa, o curl mostra essa tarefa pela API, e a CLI remove a tarefa, nessa ordem.
-- **CA-5** (RF-5, RF-16). Quando a pessoa repete os comandos da gravação com a API no ar, o projeto devolve as mesmas saídas da gravação.
+- **CA-4** (RF-5). ~~Quando a gravação roda, a CLI cria uma tarefa, o curl mostra essa tarefa pela API, e a CLI remove a tarefa, nessa ordem.~~ Fora do escopo (seção 5).
+- **CA-5** (RF-5, RF-16). ~~Quando a pessoa repete os comandos da gravação com a API no ar, o projeto devolve as mesmas saídas da gravação.~~ Fora do escopo (seção 5).
 - **CA-6** (RF-6, RF-7, RF-8, RF-16). Quando a pessoa segue os passos de instalação e execução com a versão mínima do Node, a API responde no endereço do README.
 - **CA-7** (RF-8). Quando a lista de rotas do README é comparada com as rotas da API, as duas têm as mesmas rotas.
 - **CA-8** (RF-9, RF-16). Quando a pessoa roda cada comando da CLI como o README mostra, a CLI faz o que a frase do comando diz.
@@ -115,6 +115,7 @@ Formato EARS (em inglês *Easy Approach to Requirements Syntax*, um modelo de fr
 - Integração contínua e os selos que dependem dela, como "testes passando" e cobertura de testes.
 - Mudanças no comportamento da API e da CLI. O README descreve o que existe.
 - Guia de contribuição, código de conduta e site de documentação.
+- Gravação do terminal (HU-2, RF-5, CA-4 e CA-5). Depois da implementação, o Arthur tirou a gravação da 002.
 
 ## 6. Questões em aberto
 
@@ -132,3 +133,7 @@ Nenhuma. As decisões do Arthur estão abaixo.
 - **Endereço do repositório:** o repositório já está na conta pessoal do GitHub, em `https://github.com/arthurbarbero/notas-api`. O `main` de lá já tem o commit inaugural.
 - **Titular da licença MIT:** a conta pessoal do GitHub, `arthurbarbero` (RF-14).
 - **Autoria no README:** o README cita a pessoa autora com o link do LinkedIn (RF-20). A resposta não deu o nome, e a spec usa o nome do perfil do GitHub.
+
+### Mudança depois da implementação, em 2026-11-28
+
+- **Gravação do terminal:** sai da 002. O Arthur decidiu: "Não vou fazer o 6, pode deixar sem fazer". A HU-2, o RF-5, o CA-4 e o CA-5 ficam riscados, e o CA-2 deixa de citar a gravação.

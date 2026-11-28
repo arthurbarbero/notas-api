@@ -5,6 +5,11 @@
 - **Base:** [spec.md](spec.md), com 20 requisitos e 19 critérios de aceite, e `specs/constitution.md`.
 - **Nomes:** RF-n e CA-n são os da spec 002. Os da spec 001 aparecem como 001/CA-n e 001/D-n.
 - **Tamanho:** um documento, uma licença e duas linhas no `package.json`.
+- **Mudança de escopo (2026-11-28):** depois da implementação, o Arthur tirou a gravação do terminal da 002 (spec, seção 5). Estas partes do plano não valem mais:
+  - a linha do `gravacao.gif` na seção 1;
+  - o item 4 da seção 3.1 e a linha da gravação na seção 3.2;
+  - a seção 3.5, a D-7 e o R-5;
+  - a linha "Gravação" da seção 5 e a gravação na seção 7.
 
 ## 1. Arquitetura
 
@@ -244,7 +249,7 @@ As provas são conferências, com a saída no diário:
 | Testes | Rodar `npm test` e `npm run typecheck`. | IA | CA-11 |
 | Diagrama | Comparar as setas com os imports (seção 1). | IA | CA-12 |
 | Pastas e links | Conferir que cada pasta descrita e cada caminho relativo do README existem. | IA | CA-13, CA-14 |
-| Licença | Ler o `LICENSE`. Depois do merge, o `gh repo view` mostra a licença MIT. | IA | CA-15 |
+| Licença | Ler o `LICENSE` e comparar com o texto do `gh api licenses/mit`. | IA | CA-15 |
 | Texto alternativo | Conferir o `alt` de cada imagem e o `accTitle` e o `accDescr` do diagrama. | IA | CA-16 |
 | Dados pessoais | Buscar e-mail e caminho pessoal no README e olhar as imagens. | IA e Arthur | CA-17 |
 | Texto | Ler o README contra o padrão de escrita e a regra de jargão. | IA e Arthur | CA-18 |

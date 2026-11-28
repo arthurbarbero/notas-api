@@ -581,7 +581,7 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
   - Tarefa 2: criou o `LICENSE` com o texto oficial da MIT e pôs `license` e `engines` no `package.json`.
   - Tarefa 3: copiou as duas capas para `docs/readme/`. Na capa escura, um script do PowerShell pintou os quatro cantos com `#0D1117`.
   - Tarefa 4: escreveu o `README.md`, com capa, selos, descrição, ferramentas, instalação, execução, testes, estrutura, licença e autoria.
-  - Tarefa 5: este episódio. Depois deste commit, a IA faz o push da branch e abre o PR.
+  - Tarefa 5: este episódio, o push da branch e o PR #2. O último commit fecha a tarefa 5 e tira a gravação da spec, do plano e das tarefas. O merge do PR #2 fecha a spec 002.
 - **Onde a IA ajustou o plano:**
   - `TAREFAS_ARQUIVO`: o plano punha a variável na mesma linha do `npm run dev`. O README manda definir a variável em cada terminal, porque a API e a CLI rodam em terminais separados.
   - PowerShell: o exemplo usa `$env:TEMP`, e não `C:\temp`. A pasta temporária existe em todo Windows, e o projeto criaria `C:\temp` na raiz do disco.
@@ -591,8 +591,9 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
 - **Revisão humana:**
   - O pedido já trazia a regra de um commit por tarefa, e cada tarefa tem o seu.
   - Depois da tarefa 4, a IA parou para pedir o aval do push, como dizia o plano (D-13). O Arthur respondeu: "Não entendi, nao é para voce parar, implemente todas as tasks".
-  - A tarefa 6, a gravação, espera o GIF do Arthur (D-7).
-- **Falta, na revisão do PR:** o Arthur confere a página da branch nos temas claro e escuro (CA-1, CA-2). A capa precisa trocar junto com o tema (R-1). Ele também lê o texto e abre o link do LinkedIn (CA-18, CA-19). Depois do merge, o `gh repo view` mostra a licença MIT (CA-15).
+  - Com o PR aberto, a IA deixou a tarefa 5 em andamento até o merge e a tarefa 6 à espera do GIF. O Arthur corrigiu: "o PR fecha a tarefa toda, se ainda tem tópicos a serem feitos então não está terminado".
+  - Sobre a gravação: "Não vou fazer o 6, pode deixar sem fazer". A gravação saiu do escopo (HU-2, RF-5, CA-4 e CA-5).
+  - O Arthur aprovou o PR (CA-1, CA-2, CA-18, CA-19) e pediu o merge.
 - **Prova:** o typecheck saiu com 0 nas cinco tarefas. O resumo do `npm test`, rodado no worktree antes de cada commit:
 
   ```text
@@ -658,3 +659,4 @@ Regras de service: funções puras onde possível; nunca importar de src/http.
 - Os dois canais num teste só: a API no processo do teste, a CLI num processo filho, e o arquivo como único ponto de encontro.
 - A IA propõe Docker e teste de README, e o humano corta: "É só um readme po".
 - A IA para e pede o aval do push, e o humano responde: "nao é para voce parar, implemente todas as tasks".
+- O humano corrige o fim do fluxo: o PR fecha a tarefa toda, e nada fica para depois dele.

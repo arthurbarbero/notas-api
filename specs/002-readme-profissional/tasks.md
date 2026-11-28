@@ -6,7 +6,7 @@
 - **Onde roda:** no worktree que a tarefa 1 cria, na branch `docs/readme-profissional` (D-13).
 - **Pronto, em toda tarefa:** `npm run typecheck` e `npm test` verdes, rodados no próprio worktree. O hook de pré-commit confere a pasta da sessão, e não o worktree (R-6). A rota DDD não muda.
 - **Sem teste novo:** as provas são as conferências da seção 5 do plano. As saídas vão para o episódio do `/implementar` no diário (tarefa 5).
-- **Um commit por tarefa** (princípio 10). O título segue o Conventional Commits, e o corpo é em português. O push e o PR esperam o aval do Arthur.
+- **Um commit por tarefa** (princípio 10). O título segue o Conventional Commits, e o corpo é em português. O PR fecha a 002: nenhuma tarefa fica para depois dele.
 
 ## Tarefas
 
@@ -61,28 +61,16 @@
    - **Depende de:** 2, por causa dos selos do Node e da licença, e 3, por causa das capas.
    - **Commit:** `docs: README do projeto`
 
-5. 🚧 **Diário, push e PR**
-   - **Faz:** escreve o episódio do `/implementar 002` no diário, com as saídas das conferências. Com o aval do Arthur, faz o push da branch e abre o PR. O merge é do Arthur.
+5. ✅ **Diário, push e PR**
+   - **Faz:** escreve o episódio do `/implementar 002` no diário, com as saídas das conferências. Faz o push da branch e abre o PR.
    - **Arquivos:** `docs/video/notes.md`.
    - **Pronto quando:**
      - o PR está aberto, com contexto, mudanças e provas em português;
-     - na página da branch, o Arthur vê o README em português, começando pela capa, pelos selos e pela descrição (CA-1);
+     - na página da branch, o README aparece em português e começa pela capa, pelos selos e pela descrição (CA-1);
      - nos temas claro e escuro, a capa e o diagrama ficam legíveis (CA-2);
-     - o Arthur lê o texto e abre o link do LinkedIn (CA-18, CA-19);
-     - depois do merge, `gh repo view --json licenseInfo` mostra a MIT (CA-15).
+     - o `LICENSE` difere do texto do `gh api licenses/mit` só na linha `Copyright (c) 2026 arthurbarbero` (CA-15);
+     - o Arthur aprova o PR (CA-18, CA-19).
    - **Depende de:** 4.
-   - **Commit:** `docs: episódio do /implementar 002 no diário`
-   - **Depois do merge:** o `git pull` na pasta principal para, por causa das mudanças sem commit no diário e das cópias da 002. O Arthur decide como limpar essas mudanças antes do pull.
+   - **Commits:** `docs: episódio do /implementar 002 no diário` e `docs: fecha a spec 002 sem a gravação do terminal`
 
-6. ⬜ **Gravação do terminal**
-   - **Faz:** copia o GIF do Arthur para `docs/readme/gravacao.gif` e põe a seção da gravação no README, com o texto alternativo e a legenda (D-7).
-   - **Arquivos:** `docs/readme/gravacao.gif` e `README.md`.
-   - **Pronto quando:**
-     - o GIF dura até 30 segundos, pela soma dos tempos dos quadros (RF-5);
-     - ele mostra, nesta ordem, a CLI criando a tarefa, o curl mostrando a tarefa e a CLI removendo a tarefa (CA-4);
-     - os comandos do roteiro da seção 3.5 do plano, repetidos com a API no ar, dão as mesmas saídas (CA-5);
-     - o GIF fica legível nos temas claro e escuro (CA-2);
-     - nenhum quadro mostra nome de pessoa, nome de máquina ou caminho pessoal (CA-17);
-     - o README traz o texto alternativo do GIF (CA-16).
-   - **Depende de:** 4 e do GIF do Arthur. Se o GIF chegar antes do merge da tarefa 5, ele entra no mesmo PR. Se chegar depois, entra num PR novo.
-   - **Commit:** `docs: gravação do terminal no README`
+A gravação do terminal, que era a tarefa 6, saiu do escopo em 2026-11-28, por decisão do Arthur (spec, seção 5).
