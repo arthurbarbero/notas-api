@@ -47,7 +47,7 @@
    - **Depende de:** 2.
    - **Commit:** `feat(pagina): contrato da API e pedidos da página de teste`
 
-4. ⬜ **Tela: estado e ações**
+4. ✅ **Tela: estado e ações**
    - **Faz:** cria `Estado`, `Acao` e `executar()`, com a tabela de ações da seção 2 do plano (D-10, D-13, D-14). As ações montam o caminho com `encodeURIComponent` e o corpo com o texto como foi digitado.
    - **Arquivos:** `src/pagina/tela.ts` e `src/pagina/tela.spec.ts`.
    - **Pronto quando** os testes passam com `fetch` e `agora` falsos:

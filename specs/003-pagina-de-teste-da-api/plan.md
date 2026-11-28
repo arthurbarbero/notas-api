@@ -6,6 +6,7 @@
 - **Nomes:** RF-n e CA-n são da spec 003; D-n e R-n são deste plano. Os da spec 001 aparecem como 001/CA-n e 001/D-n.
 - **Decisões do Arthur nesta fase:** tom A, `#89CFF0`, e brilho forte no botão principal, no foco e no filtro ativo, com o título no médio. A API apaga os tipos com `stripTypeScriptTypes`, e as fontes ficam no repositório. No tom, o Arthur marcou primeiro o B, que a IA recomendou, e depois escreveu "Pode ser o A".
 - **Revisão do Arthur, em 2026-11-28:** o `CLAUDE.md` muda, e a ligação com o DOM fica sem teste automático. O aviso experimental fica escondido, e o Node mínimo é 22.13.
+- **Ajuste da IA no `/implementar`, em 2026-11-28:** na tabela de ações, `listar` só troca o filtro junto com a lista. A tabela dizia que o filtro sempre mudava. Sem resposta da API, a lista antiga ficaria sob o filtro novo, contra a D-13.
 
 ## 1. Arquitetura
 
@@ -119,7 +120,7 @@ export function desenhar(estado: Estado): { lista: string; painel: string; aviso
 
 | Ação | Pedidos | Efeito no estado |
 |---|---|---|
-| `listar` | `GET /tarefas?filtro=<filtro>` | Troca o filtro. Com 200 e uma lista, troca as tarefas. |
+| `listar` | `GET /tarefas?filtro=<filtro>` | Com 200 e uma lista, troca o filtro e as tarefas. Sem isso, os dois ficam como estavam (D-13). |
 | `listarLivre` | `GET /tarefas?filtro=<texto>` | Só o registro e o aviso. A lista não muda (D-13). |
 | `criar` | `POST /tarefas`; depois de um 2xx, `GET` com o filtro atual | Registros, aviso e, depois do `GET`, as tarefas. |
 | `concluir` | `POST /tarefas/<id>/concluir`; depois de um 2xx, `GET` | Igual a `criar`. |
