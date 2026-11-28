@@ -145,7 +145,7 @@
     - **Depende de:** 9.
     - **Commit:** `feat(api): endereço da página no log e no CLAUDE.md`
 
-11. ⬜ **Conferência final, diário, push e PR**
+11. ✅ **Conferência final, diário, push e PR**
     - **Faz:** confere a rota DDD, a cobertura dos critérios e a ausência do nome da empresa. Escreve o episódio do `/implementar 003` no diário. Com o aval do Arthur, faz o push da branch e abre o PR. O merge é do Arthur.
     - **Arquivos:** `docs/video/notes.md`.
     - **Pronto quando:**
