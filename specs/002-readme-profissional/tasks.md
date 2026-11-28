@@ -31,7 +31,7 @@
    - **Depende de:** 1.
    - **Commit:** `chore: licença MIT e versão mínima do Node`
 
-3. ⬜ **Capas no repositório**
+3. ✅ **Capas no repositório**
    - **Faz:** copia as capas da pasta Downloads para `docs/readme/`, com os nomes da seção 7 do plano. Na capa escura, pinta os quatro cantos de fora da borda com `#0D1117` (D-3). Usa o PowerShell, sem dependência nova.
    - **Arquivos:** `docs/readme/capa-clara.jpg` e `docs/readme/capa-escura.jpg`.
    - **Pronto quando:**
