@@ -98,41 +98,41 @@ body {
 }
 
 .decoracao__ponto:nth-child(1) {
-  top: 14%;
-  left: 4%;
+  top: 24%;
+  left: calc(50% - .25rem);
 }
 
 .decoracao__ponto:nth-child(2) {
-  top: 32%;
-  right: 5%;
+  top: 52%;
+  left: calc(50% - .1875rem);
   width: .375rem;
   height: .375rem;
 }
 
 .decoracao__ponto:nth-child(3) {
-  top: 58%;
-  left: 2%;
+  bottom: 18%;
+  left: 7%;
   width: .75rem;
   height: .75rem;
   opacity: .35;
 }
 
 .decoracao__ponto:nth-child(4) {
-  top: 78%;
-  right: 12%;
+  bottom: 8%;
+  left: 30%;
 }
 
 .decoracao__ponto:nth-child(5) {
-  top: 7%;
-  right: 28%;
+  bottom: 22%;
+  right: 24%;
   width: .375rem;
   height: .375rem;
   opacity: .4;
 }
 
 .decoracao__ponto:nth-child(6) {
-  bottom: 5%;
-  left: 38%;
+  bottom: 6%;
+  right: 9%;
   width: .625rem;
   height: .625rem;
   opacity: .3;
@@ -140,13 +140,14 @@ body {
 
 .decoracao__orbita {
   position: absolute;
-  right: -14rem;
-  bottom: -16rem;
-  width: 38rem;
-  height: 38rem;
+  bottom: -27rem;
+  left: 50%;
+  width: 40rem;
+  height: 40rem;
   border: 1px dashed var(--cor-apoio);
   border-radius: 50%;
   opacity: .7;
+  translate: -50% 0;
 }
 
 .barra,

@@ -124,7 +124,7 @@
    - **Depende de:** 3, 5, 6 e 7.
    - **Commit:** `feat(controllers): API entrega a página de teste`
 
-9. ⬜ **Ligação com o navegador**
+9. ✅ **Ligação com o navegador**
    - **Faz:** escreve `pagina.ts` (D-14 a D-16, D-22, D-24). Na abertura, ele chama `executar()` com `listar` e `all`. Um ouvinte no documento lê `data-acao` e `data-id`, chama `executar()` e põe o `desenhar()` nas três regiões. O diálogo abre com `showModal()` quando o estado pede confirmação, e "Cancelar" recebe o foco. Se o foco estava num botão da lista que sumiu, ele vai para "Suas tarefas". A lista de caminhos ganha `/pagina.js`.
    - **Arquivos:** `src/pagina/pagina.ts`, `src/controllers/pagina.ts` e `src/controllers/pagina.spec.ts`.
    - **Pronto quando:**

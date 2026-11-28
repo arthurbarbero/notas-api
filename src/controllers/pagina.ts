@@ -8,6 +8,7 @@ const PASTA_DA_PAGINA = new URL('../pagina/', import.meta.url)
 const ARQUIVOS_DA_PAGINA = new Map([
   ['/', { arquivo: 'index.html', tipo: 'text/html; charset=utf-8' }],
   ['/estilo.css', { arquivo: 'estilo.css', tipo: 'text/css; charset=utf-8' }],
+  ['/pagina.js', { arquivo: 'pagina.ts', tipo: 'text/javascript; charset=utf-8' }],
   ['/cliente.js', { arquivo: 'cliente.ts', tipo: 'text/javascript; charset=utf-8' }],
   ['/tela.js', { arquivo: 'tela.ts', tipo: 'text/javascript; charset=utf-8' }],
   ['/fontes/montserrat.woff2', { arquivo: 'fontes/montserrat.woff2', tipo: 'font/woff2' }],

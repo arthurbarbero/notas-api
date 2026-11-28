@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { get, type IncomingMessage, type Server } from 'node:http'
@@ -67,6 +68,7 @@ describe('entrega da página pela API', () => {
   it('003/D-5: os outros caminhos da lista respondem com o tipo do plano, e as fontes vêm iguais aos arquivos, byte a byte', async () => {
     const tipos = {
       '/estilo.css': 'text/css; charset=utf-8',
+      '/pagina.js': 'text/javascript; charset=utf-8',
       '/cliente.js': 'text/javascript; charset=utf-8',
       '/tela.js': 'text/javascript; charset=utf-8',
       '/fontes/montserrat.woff2': 'font/woff2',
@@ -100,6 +102,21 @@ describe('entrega da página pela API', () => {
     }
     const tela = await import(pathToFileURL(join(pasta, 'tela.js')).href)
     assert.match(tela.desenhar(tela.estadoInicial).lista, /Não há tarefas com esse filtro\./)
+  })
+
+  it('003/D-3: /pagina.js sai sem tipos, nas mesmas linhas do .ts, e passa no node --check', async (t) => {
+    const resposta = await api.get<string>('/pagina.js', { responseType: 'text' })
+    assert.equal(resposta.status, 200)
+    assert.equal(resposta.headers['content-type'], 'text/javascript; charset=utf-8')
+    const fonte = await readFile(new URL('pagina.ts', PASTA_DA_PAGINA), 'utf8')
+    assert.equal(resposta.data.split('\n').length, fonte.split('\n').length)
+
+    const pasta = await mkdtemp(join(tmpdir(), 'notas-api-pagina-'))
+    t.after(() => rm(pasta, { recursive: true, force: true }))
+    const arquivo = join(pasta, 'pagina.mjs')
+    await writeFile(arquivo, resposta.data)
+    const conferencia = spawnSync(process.execPath, ['--check', arquivo], { encoding: 'utf8' })
+    assert.equal(conferencia.status, 0, conferencia.stderr)
   })
 
   it('003/CA-3: caminhos fora da lista e POST / respondem 404 com rota_nao_encontrada', async () => {
