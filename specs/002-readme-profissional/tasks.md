@@ -4,19 +4,18 @@
 
 - **Base:** [spec.md](spec.md) e [plan.md](plan.md). Os códigos CA-n, D-n e R-n apontam para esses dois arquivos.
 - **Onde roda:** no worktree que a tarefa 1 cria, na branch `docs/readme-profissional` (D-13).
-- **Pronto, em toda tarefa:** `npm run typecheck` e `npm test` verdes, rodados no próprio worktree. O hook de pré-commit confere a pasta da sessão, e não o worktree (R-6). A rota DDD não muda.
-- **Sem teste novo:** as provas são as conferências da seção 5 do plano. As saídas vão para o episódio do `/implementar` no diário (tarefa 5).
+- **Pronto, em toda tarefa:** `npm run typecheck` e `npm test` verdes, rodados no próprio worktree. O hook de pré-commit confere a pasta da sessão, e não o worktree (R-6).
+- **Sem teste novo:** as provas são as conferências da seção 5 do plano. As saídas vão para o PR (tarefa 5).
 - **Um commit por tarefa** (princípio 10). O título segue o Conventional Commits, e o corpo é em português. O PR fecha a 002: nenhuma tarefa fica para depois dele.
 
 ## Tarefas
 
 1. ✅ **Worktree, branch e documentos da 002**
-   - **Faz:** cria o worktree em `C:\Users\Arthur\Documents\Repositories\.worktrees\notas-api-readme-profissional`, na branch `docs/readme-profissional`, a partir de `origin/main`, e roda `npm ci` nele. Copia da pasta principal a spec, o plano e estas tarefas. No diário do worktree, põe os episódios e a ideia de cena da 002, sem os de outras frentes (D-13).
-   - **Arquivos:** `specs/002-readme-profissional/spec.md`, `plan.md` e `tasks.md`; `docs/video/notes.md`.
+   - **Faz:** cria o worktree em `C:\Users\Arthur\Documents\Repositories\.worktrees\notas-api-readme-profissional`, na branch `docs/readme-profissional`, a partir de `origin/main`, e roda `npm ci` nele. Copia da pasta principal a spec, o plano e estas tarefas.
+   - **Arquivos:** `specs/002-readme-profissional/spec.md`, `plan.md` e `tasks.md`.
    - **Pronto quando:**
      - `git worktree list` mostra o worktree na branch `docs/readme-profissional`;
-     - no worktree, `git diff --stat origin/main` lista só os três arquivos da 002 e o diário;
-     - o diff do diário tem os episódios do `/especificar 002`, do `/planejar 002` e do `/tarefas 002`, e nenhum de outra frente;
+     - no worktree, `git diff --stat origin/main` lista só os três arquivos da 002;
      - a pasta principal continua como estava.
    - **Depende de:** nenhuma.
    - **Commit:** `docs: spec, plano e tarefas do README (spec 002)`
@@ -48,7 +47,7 @@
    - **Pronto quando** as conferências da seção 5 do plano passam:
      - cada selo mostra o valor do `package.json` e do `LICENSE`, e nenhum selo é dinâmico (CA-3);
      - num clone novo do GitHub, numa pasta temporária, `npm ci` e `npm run dev` sobem a API, e `GET /tarefas` responde 200 no Node 24.14.1 (CA-6). O Node 22.13 fica sem prova (R-3);
-     - a tabela de rotas bate com `src/controllers/tarefas.ts:50-81` (CA-7);
+     - a tabela de rotas bate com `src/controllers/tarefas.ts:49-82` (CA-7);
      - o bloco de comandos é igual à saída de `npm run cli` sem comando (CA-8, CA-9);
      - os exemplos de `TAREFAS_ARQUIVO`, no Git Bash e no PowerShell, fazem a API e a CLI usarem o arquivo novo (CA-10);
      - `npm test` e `npm run typecheck` passam como o README ensina (CA-11);
@@ -61,9 +60,8 @@
    - **Depende de:** 2, por causa dos selos do Node e da licença, e 3, por causa das capas.
    - **Commit:** `docs: README do projeto`
 
-5. ✅ **Diário, push e PR**
-   - **Faz:** escreve o episódio do `/implementar 002` no diário, com as saídas das conferências. Faz o push da branch e abre o PR.
-   - **Arquivos:** `docs/video/notes.md`.
+5. ✅ **Push e PR**
+   - **Faz:** faz o push da branch e abre o PR, com as saídas das conferências.
    - **Pronto quando:**
      - o PR está aberto, com contexto, mudanças e provas em português;
      - na página da branch, o README aparece em português e começa pela capa, pelos selos e pela descrição (CA-1);
@@ -71,6 +69,6 @@
      - o `LICENSE` difere do texto do `gh api licenses/mit` só na linha `Copyright (c) 2026 arthurbarbero` (CA-15);
      - o Arthur aprova o PR (CA-18, CA-19).
    - **Depende de:** 4.
-   - **Commits:** `docs: episódio do /implementar 002 no diário` e `docs: fecha a spec 002 sem a gravação do terminal`
+   - **Commit:** `docs: fecha a spec 002 sem a gravação do terminal`
 
 A gravação do terminal, que era a tarefa 6, saiu do escopo em 2026-11-28, por decisão do Arthur (spec, seção 5).

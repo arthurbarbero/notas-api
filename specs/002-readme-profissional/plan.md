@@ -15,7 +15,7 @@
 
 ### Camadas
 
-Nenhuma camada muda, e não há código novo. O README descreve o código da spec 001. A rota DDD continua com 14 paradas.
+Nenhuma camada muda, e não há código novo. O README descreve o código da spec 001.
 
 ### Arquivos
 
@@ -27,7 +27,6 @@ Nenhuma camada muda, e não há código novo. O README descreve o código da spe
 | Imagem | `docs/readme/capa-escura.jpg` | novo | Arthur, no Gemini, com o prompt da seção 3.4 | Capa do tema escuro. |
 | Imagem | `docs/readme/gravacao.gif` | novo | Arthur, com o roteiro da seção 3.5 | Gravação do terminal. Entra no README quando o arquivo existir. |
 | Configuração | `package.json` | alterado | IA | Entram `"engines": { "node": ">=22.13" }` e `"license": "MIT"`. |
-| Diário | `docs/video/notes.md` | alterado | IA | Um episódio por fase. |
 
 O diagrama das camadas fica dentro do README, em Mermaid, e não é um arquivo de imagem.
 
@@ -35,10 +34,10 @@ O diagrama das camadas fica dentro do README, em Mermaid, e não é um arquivo d
 
 | Fato | Fonte | Critério |
 |---|---|---|
-| Endereço `http://localhost:3000/tarefas` | `src/index.ts:8` e `src/index.ts:11` | CA-6 |
-| As quatro rotas | `src/controllers/tarefas.ts:50`, `:60`, `:67` e `:74`. Outra rota cai em `:81` e recebe 404. | CA-7 |
+| Endereço `http://localhost:3000/tarefas` | `src/index.ts:6` e `src/index.ts:9` | CA-6 |
+| As quatro rotas | `src/controllers/tarefas.ts:49`, `:59`, `:66` e `:73`. Outra rota cai em `:82` e recebe 404. | CA-7 |
 | Lista de comandos da CLI | `src/cli.ts:17-21` | CA-8, CA-9 |
-| Arquivo `data/tarefas.json` e variável `TAREFAS_ARQUIVO` | `src/index.ts:7`, `src/cli.ts:94` e `.gitignore:5` | CA-10 |
+| Arquivo `data/tarefas.json` e variável `TAREFAS_ARQUIVO` | `src/index.ts:5`, `src/cli.ts:92` e `.gitignore:5` | CA-10 |
 | Scripts `dev`, `cli`, `test` e `typecheck` | `package.json:7-10` | CA-6, CA-11 |
 | Node 22.13 ou mais novo | `engines` novo no `package.json` e a stack obrigatória da constituição | CA-3, CA-6 |
 | TypeScript 7 e zod 4 | `package.json:19` (`^7.0.2`) e `package.json:13` (`^4.6.7`) | CA-3 |
@@ -72,7 +71,7 @@ Nenhuma rota e nenhum comando mudam. O contrato desta funcionalidade é o própr
 
 1. **Capa** (RF-2). Um `<picture>` com `<source media="(prefers-color-scheme: dark)" srcset="docs/readme/capa-escura.jpg">` e `<img src="docs/readme/capa-clara.jpg" alt="…">`.
 2. **Selos** (RF-3). Uma linha centralizada, com os cinco selos da seção 3.3.
-3. **Descrição** (RF-4). Proposta: "API HTTP e CLI (interface de linha de comando) para gerenciar tarefas. O projeto foi construído com IA e serve para ensinar DDD (em inglês *Domain-Driven Design*, projeto guiado pelo domínio)."
+3. **Descrição** (RF-4). Proposta: "API HTTP e CLI (interface de linha de comando) para gerenciar tarefas. O projeto foi construído com IA."
 4. **Gravação** (RF-5). O GIF centralizado, com a legenda "Gravado com a API no ar.". Ele entra quando o arquivo existir.
 5. **`## Ferramentas`.** Uma linha para cada ferramenta:
    - Node 22.13 ou mais novo;
@@ -154,7 +153,7 @@ flowchart LR
 
 | Imagem | Arquivo | Formato | Texto alternativo |
 |---|---|---|---|
-| Capa | `capa-clara.jpg` e `capa-escura.jpg` | JPG, 3168 × 1344, perto de 21:9 | "notas-api: API e CLI de tarefas, construídas com IA para ensinar DDD" |
+| Capa | `capa-clara.jpg` e `capa-escura.jpg` | JPG, 3168 × 1344, perto de 21:9 | "notas-api: API e CLI de tarefas, construídas com IA" |
 | Gravação | `gravacao.gif` | GIF, até 30 s | "Gravação do terminal: a CLI cria a tarefa Comprar pão, o curl mostra a tarefa pela API, e a CLI remove a tarefa depois da confirmação." |
 | Diagrama | Mermaid, no README | — | `accTitle`, `accDescr` e a frase abaixo do diagrama |
 
@@ -183,7 +182,7 @@ Formato: bem largo, proporção 21:9. Fundo liso cinza muito claro (#F6F8FA), co
 
 À direita, alinhados à esquerda:
 - o texto "notas-api", grande, em fonte monoespaçada, quase preto (#1F2328);
-- abaixo, menor, em fonte sem serifa, o texto "API e CLI de tarefas, construídas com IA para ensinar DDD", em cinza escuro (#59636E).
+- abaixo, menor, em fonte sem serifa, o texto "API e CLI de tarefas, construídas com IA", em cinza escuro (#59636E).
 
 Estilo plano e limpo, como documentação técnica. Sem gradiente, sem efeito de vidro, sem brilho, sem sombra forte, sem roxo, sem pessoas, sem objetos 3D e sem nenhum outro texto. Escreva os dois textos exatamente como estão entre aspas, com o hífen de "notas-api" e o acento de "construídas".
 ```
@@ -229,13 +228,13 @@ O arquivo vai para `docs/readme/gravacao.gif`.
 - **D-10. Rotas numa tabela, com link para o contrato.** Cada rota ocupa uma linha, com uma frase, e o link leva à seção 3 do plano da 001. Não há exemplo de chamada, como a spec decidiu. **Custo:** quem quer o status e o corpo de cada resposta abre o plano da 001.
 - **D-11. Instalação com `npm ci`.** Ele instala exatamente o que o `package-lock.json` registra. **Custo:** ele falha se o `package-lock.json` não bater com o `package.json`.
 - **D-12. `TAREFAS_ARQUIVO` com exemplo no bash e no PowerShell.** A sintaxe da variável de ambiente muda entre os dois, e o projeto roda no Windows e no Linux. **Custo:** dois blocos de código.
-- **D-13. Entrega por worktree, branch e PR.** O trabalho roda sempre num worktree (cópia de trabalho extra do git), em `C:\Users\Arthur\Documents\Repositories\.worktrees\notas-api-readme-profissional`. A branch é `docs/readme-profissional`, criada de `origin/main`, e cada tarefa cabe num commit. O push e o PR esperam o aval do Arthur. A spec, o plano e os episódios da 002 no diário entram no primeiro commit da branch. O diário pode ter episódios de outras frentes, e o commit leva só os da 002. **Custo:** um `npm ci` no worktree.
+- **D-13. Entrega por worktree, branch e PR.** O trabalho roda sempre num worktree (cópia de trabalho extra do git), em `C:\Users\Arthur\Documents\Repositories\.worktrees\notas-api-readme-profissional`. A branch é `docs/readme-profissional`, criada de `origin/main`, e cada tarefa cabe num commit. O push e o PR esperam o aval do Arthur. A spec e o plano entram no primeiro commit da branch. **Custo:** um `npm ci` no worktree.
 
 ## 5. Estratégia de testes (node:test)
 
 Não há teste novo. A 002 traz documento, licença e configuração, sem lógica nova (princípio 7). Depois da mudança no `package.json`, `npm run typecheck` e `npm test` continuam verdes.
 
-As provas são conferências, com a saída no diário:
+As provas são conferências, com a saída no PR:
 
 | Prova | Como | Quem | Critério |
 |---|---|---|---|
@@ -243,7 +242,7 @@ As provas são conferências, com a saída no diário:
 | Selos | Comparar cada selo com o `package.json` e o `LICENSE`. | IA | CA-3 |
 | Gravação | Conferir a ordem dos passos no GIF e repetir os comandos com a API no ar. | Arthur e IA | CA-4, CA-5 |
 | Instalação | Clonar o repositório numa pasta temporária, rodar `npm ci` e `npm run dev`, e abrir `GET /tarefas`. | IA | CA-6 |
-| Rotas | Comparar a tabela com `src/controllers/tarefas.ts:50-81`. | IA | CA-7 |
+| Rotas | Comparar a tabela com `src/controllers/tarefas.ts:49-82`. | IA | CA-7 |
 | Comandos | Comparar o bloco do README com a saída de `npm run cli` sem comando. | IA | CA-8, CA-9 |
 | Variável | Rodar os exemplos do bash e do PowerShell e listar as tarefas pela CLI. | IA | CA-10 |
 | Testes | Rodar `npm test` e `npm run typecheck`. | IA | CA-11 |

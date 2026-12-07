@@ -47,7 +47,7 @@ Fatos de hoje que o README precisa respeitar:
 - **RF-1.** O repositório tem um README na raiz, em português. O GitHub mostra esse README na página inicial do repositório.
 - **RF-2.** O topo do README tem uma capa com o nome do projeto e uma frase sobre ele. A capa fica legível no tema claro e no tema escuro.
 - **RF-3.** Abaixo da capa, selos mostram as ferramentas do projeto e a licença: Node, TypeScript, zod, node:test e MIT. Cada selo mostra um fato fixo, que os arquivos do repositório confirmam.
-- **RF-4.** O README diz o que o projeto é e para que serve. O projeto é uma API HTTP e uma CLI de tarefas, construídas com IA e usadas para ensinar DDD.
+- **RF-4.** O README diz o que o projeto é e para que serve. O projeto é uma API HTTP e uma CLI de tarefas, construídas com IA.
 
 ### Uso
 - **RF-5.** ~~O README tem uma gravação do terminal, feita de uma execução real, com até 30 segundos. Nela, a CLI cria uma tarefa, o curl mostra a mesma tarefa pela API, e a CLI remove a tarefa depois da confirmação.~~ Fora do escopo (seção 5).
@@ -123,7 +123,7 @@ Nenhuma. As decisões do Arthur estão abaixo.
 
 ### Resolvidas antes da escrita, em 2026-11-28
 
-- **Idioma:** português, o mesmo do código, das specs e do vídeo.
+- **Idioma:** português, o mesmo do código e das specs.
 - **Imagens:** a capa, que se adapta ao tema claro e ao escuro; o diagrama das camadas, que o GitHub desenha a partir de texto; e a gravação do terminal, com a CLI e o curl.
 - **Seções:** só as básicas: o que é o projeto, ferramentas, instalação, execução da API e da CLI, testes, estrutura de pastas e licença.
 - **Licença:** MIT.
