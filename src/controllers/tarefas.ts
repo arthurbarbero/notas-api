@@ -42,8 +42,6 @@ export function criarServidor({ repositorio }: DependenciasDoServico): Server {
   })
 }
 
-// DDD-410: Validação na fronteira. O que chega pela rede ainda não é domínio e passa antes pelos esquemas.
-// Depois disso, o serviço recebe um Titulo e um Filtro válidos, e nenhuma camada de dentro confere de novo.
 async function atender(pedido: IncomingMessage, resposta: ServerResponse, { repositorio }: DependenciasDoServico): Promise<void> {
   const { pathname, searchParams } = new URL(pedido.url ?? '/', 'http://localhost')
   const rota = `${pedido.method} ${pathname}`
@@ -84,8 +82,6 @@ async function atender(pedido: IncomingMessage, resposta: ServerResponse, { repo
   throw new RotaNaoEncontrada(pedido.method ?? '', pathname)
 }
 
-// DDD-420: Tradução de erro na borda. Os erros do domínio não carregam status HTTP: esta tabela dá o status.
-// Erro fora da tabela vira erro_interno, e o detalhe dele fica só no log, sem vazar para quem chamou.
 function traduzirErro(erro: unknown): Falha {
   if (erro instanceof JsonInvalido) return { status: 400, erro: 'entrada_invalida', mensagem: erro.message }
   if (erro instanceof z.ZodError) {

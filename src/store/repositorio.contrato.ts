@@ -3,8 +3,6 @@ import { beforeEach, describe, it } from 'node:test'
 import { TituloSchema, type Tarefa } from '../domain/tarefa.js'
 import type { RepositorioDeTarefas } from './repositorio.js'
 
-// DDD-620: Teste de contrato. A mesma suíte roda contra cada implementação do repositório.
-// Assim, a versão em memória, que os testes usam, e a versão em arquivo, que roda de verdade, não divergem.
 export function testarContratoDoRepositorio(nome: string, criar: () => Promise<RepositorioDeTarefas>): void {
   describe(`contrato do repositório (${nome})`, () => {
     const comprarPao = TituloSchema.parse('Comprar pão')

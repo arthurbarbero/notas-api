@@ -45,27 +45,6 @@ Os arquivos de teste estão na seção 5.
 - `src/controllers/` importa o serviço e o domínio. Não importa `src/store/`.
 - `src/index.ts` e `src/cli.ts` montam as peças. Só eles criam um `RepositorioEmArquivo`.
 
-### Paradas da rota DDD
-
-`src/` ainda não existe, então a rota começa aqui. O `/implementar` escreve cada parada no lugar indicado, com a regra de `.claude/rules/ddd-route.md`.
-
-| Parada | Conceito | Onde |
-|---|---|---|
-| DDD-110 | Linguagem ubíqua | topo de `src/domain/tarefa.ts` |
-| DDD-120 | Objeto de valor | `TituloSchema` |
-| DDD-130 | Entidade | `TarefaSchema` |
-| DDD-140 | Erro de domínio | `src/domain/erros.ts` |
-| DDD-210 | Repositório | `src/store/repositorio.ts` |
-| DDD-220 | Identidade dada pelo repositório | `adicionar()` |
-| DDD-230 | Implementação trocável | `src/store/repositorio-em-arquivo.ts` |
-| DDD-310 | Serviço de aplicação | `src/service/tarefas.ts` |
-| DDD-410 | Validação na fronteira | `src/controllers/tarefas.ts` |
-| DDD-420 | Tradução de erro na borda | `src/controllers/tarefas.ts` |
-| DDD-430 | Duas bordas, um domínio | `src/cli.ts` |
-| DDD-510 | Montagem | `src/index.ts` |
-| DDD-610 | Teste como especificação | `src/service/tarefas.spec.ts` |
-| DDD-620 | Teste de contrato | `src/store/repositorio.contrato.ts` |
-
 ## 2. Modelo de dados
 
 ### Domínio: `src/domain/tarefa.ts`
@@ -255,7 +234,7 @@ Uso: npm run cli -- <comando>
 
 ## 4. Decisões e trade-offs (o que se ganha e o que se paga)
 
-- **D-1. Servidor `node:http` (decisão do Arthur).** Não entra dependência nova, e a borda HTTP fica toda à vista para a rota DDD. **Custo:** rotas e leitura do corpo feitas à mão, sem limite de tamanho do corpo (R-5).
+- **D-1. Servidor `node:http` (decisão do Arthur).** Não entra dependência nova, e a borda HTTP fica toda à vista. **Custo:** rotas e leitura do corpo feitas à mão, sem limite de tamanho do corpo (R-5).
 - **D-2. Situação `open` e `done` (decisão do Arthur).** O valor da situação é o próprio valor do filtro, então listar compara um valor só. **Custo:** o JSON mostra valores em inglês; o português fica no texto para pessoas.
 - **D-3. Identificador sequencial: 1, 2, 3…** É curto para digitar na CLI. O arquivo guarda `proximoId`, que só cresce, então um identificador removido não volta (RF-4). **Custo:** depende do contador no arquivo. Um identificador aleatório (UUID) dispensaria o contador, mas é longo para digitar.
 - **D-4. Identidade dada pelo repositório, numa operação só.** O serviço entrega a regra de nascimento (`montar`), e o repositório põe o número. Assim, o número e a gravação não se separam. **Custo:** uma função como parâmetro, um pouco mais abstrata que `proximoId()` seguido de `salvar()`.
@@ -263,7 +242,7 @@ Uso: npm run cli -- <comando>
 - **D-6. Fila dentro de cada processo.** As operações de um mesmo repositório rodam uma de cada vez. Dois pedidos HTTP simultâneos não se sobrescrevem. O repositório só grava quando algo mudou. **Custo:** nenhum que se perceba nesta escala.
 - **D-7. Caso raro do RF-18 aceito, sem trava de arquivo (decisão do Arthur).** Ver R-1.
 - **D-8. Nova tentativa na troca do arquivo.** No Windows, o `rename` falha com `EPERM` quando o arquivo está aberto (R-2). O repositório tenta de novo até 5 vezes, com 20 ms entre as tentativas. Se ainda falhar, apaga o temporário e lança `ArmazenamentoIndisponivel` (CA-29). A função de troca entra pelo construtor, para o teste simular a falha sem depender de tempo. **Custo:** cerca de 100 ms de espera no pior caso.
-- **D-9. Duas implementações do repositório, com a mesma suíte de contrato.** O serviço e a API são testados sem disco, e a rota DDD mostra a persistência atrás da interface. **Custo:** um arquivo a mais em `src/store/`, usado só pelos testes.
+- **D-9. Duas implementações do repositório, com a mesma suíte de contrato.** O serviço e a API são testados sem disco, e a persistência fica atrás da interface. **Custo:** um arquivo a mais em `src/store/`, usado só pelos testes.
 - **D-10. Domínio com tipos e esquemas; regras no serviço.** É a divisão do `CLAUDE.md` e de `.claude/rules/service.md`. As regras desta funcionalidade cabem nos casos de uso: a tarefa nasce `open`, concluir aceita repetição e o filtro compara a situação.
 - **D-11. `ArmazenamentoIndisponivel` mora no domínio.** A borda HTTP traduz esse erro sem importar de `src/store/`, e as camadas não pulam. **Custo:** o domínio declara um erro técnico, mas continua sem fazer IO.
 - **D-12. Validação na fronteira (princípio 2).** As bordas chamam os esquemas do domínio antes do serviço. O conteúdo do arquivo também passa pelo esquema ao ser lido. Arquivo fora do esquema vira `ArmazenamentoIndisponivel`.

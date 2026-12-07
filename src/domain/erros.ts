@@ -1,7 +1,5 @@
 import type { IdDaTarefa } from './tarefa.js'
 
-// DDD-140: Erro de domínio. Uma falha prevista é uma classe com nome do negócio, não um texto solto.
-// Cada borda decide como mostrar o erro: status HTTP na API, mensagem e código de saída na CLI.
 export class TarefaNaoEncontrada extends Error {
   readonly id: IdDaTarefa
 

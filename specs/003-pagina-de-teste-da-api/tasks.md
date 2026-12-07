@@ -11,12 +11,11 @@
 ## Tarefas
 
 1. ✅ **Worktree, branch e documentos da 003**
-   - **Faz:** cria o worktree a partir de `origin/main`, na branch `feat/pagina-de-teste`, e roda `npm ci` nele. Copia da pasta principal a spec, o plano e estas tarefas. No diário do worktree, põe os episódios da 003 e as duas ideias de cena dela, sem os de outras frentes.
-   - **Arquivos:** `specs/003-pagina-de-teste-da-api/spec.md`, `plan.md` e `tasks.md`; `docs/video/notes.md`.
+   - **Faz:** cria o worktree a partir de `origin/main`, na branch `feat/pagina-de-teste`, e roda `npm ci` nele. Copia da pasta principal a spec, o plano e estas tarefas.
+   - **Arquivos:** `specs/003-pagina-de-teste-da-api/spec.md`, `plan.md` e `tasks.md`.
    - **Pronto quando:**
      - `git worktree list` mostra o worktree na branch `feat/pagina-de-teste`;
-     - no worktree, `git diff --stat origin/main` lista só os três arquivos da 003 e o diário;
-     - o diff do diário tem os episódios do `/especificar 003`, do `/planejar 003` e do `/tarefas 003`, e nenhum de outra frente;
+     - no worktree, `git diff --stat origin/main` lista só os três arquivos da 003;
      - a pasta principal continua como estava.
    - **Depende de:** nenhuma.
    - **Commit:** `docs: spec, plano e tarefas da página de teste (spec 003)`
@@ -35,7 +34,6 @@
 3. ✅ **Linguagem publicada: o contrato da API na página**
    - **Faz:** cria os tipos do JSON da API e `fazerPedido()`, com as assinaturas da seção 2 do plano (D-11, D-12, D-24). O `fetch` e o `agora` entram como dependências. O `.catch()` do `fetch` transforma a falha num registro sem resposta.
    - **Arquivos:** `src/pagina/cliente.ts` e `src/pagina/cliente.spec.ts`.
-   - **Paradas DDD:** DDD-440, com o texto da seção 1 do plano.
    - **Pronto quando** os testes passam com `fetch` e `agora` falsos:
      - o `fetch` recebe o método, o caminho e o corpo do pedido, sem mudança;
      - com corpo, o pedido leva `content-type: application/json`; sem corpo, não leva;
@@ -145,17 +143,15 @@
     - **Depende de:** 9.
     - **Commit:** `feat(api): endereço da página no log e no CLAUDE.md`
 
-11. ✅ **Conferência final, diário, push e PR**
-    - **Faz:** confere a rota DDD, a cobertura dos critérios e a ausência do nome da empresa. Escreve o episódio do `/implementar 003` no diário. Com o aval do Arthur, faz o push da branch e abre o PR. O merge é do Arthur.
-    - **Arquivos:** `docs/video/notes.md`.
+11. ✅ **Conferência final, push e PR**
+    - **Faz:** confere a cobertura dos critérios e a ausência do nome da empresa. Com o aval do Arthur, faz o push da branch e abre o PR. O merge é do Arthur.
     - **Pronto quando:**
-      - `git grep -n -E -o "DDD-[0-9]{3}: [^.]*" -- src | sort -t: -k3` lista 15 paradas, com a DDD-440 entre a DDD-430 e a DDD-510;
       - cada critério com teste automático aparece no nome de um teste com o prefixo `003/`;
       - a busca pelo nome da empresa, sem diferenciar maiúscula de minúscula, não acha nada nos arquivos nem nas mensagens de commit da branch (CA-30);
       - `npm run typecheck` e `npm test` estão verdes, sem `ExperimentalWarning` na saída;
       - a raiz do worktree não tem captura de tela nem a pasta `.playwright-mcp/` (R-6);
       - o PR está aberto, com contexto, mudanças e provas em português.
     - **Depende de:** 10.
-    - **Commit:** `docs: episódio do /implementar 003 no diário`
-    - **Depois do merge:** o `git pull` na pasta principal para, por causa das cópias da 003 sem commit e das mudanças no diário. O Arthur decide como limpar essas mudanças antes do pull.
-    - **Se a 002 entrar antes no `main`:** a branch passa por rebase. O `package.json` fica com um `engines` só, e o diário fica com os episódios das duas frentes.
+    - **Commit:** só se houver correção.
+    - **Depois do merge:** o `git pull` na pasta principal para, por causa das cópias da 003 sem commit. O Arthur decide como limpar essas cópias antes do pull.
+    - **Se a 002 entrar antes no `main`:** a branch passa por rebase. O `package.json` fica com um `engines` só.

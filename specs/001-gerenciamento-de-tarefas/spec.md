@@ -12,8 +12,6 @@ A pessoa precisa registrar o que tem para fazer, ver o que falta, marcar o que f
 
 A CLI e a API são duas entradas para as mesmas regras de negócio. A CLI não passa pela API. A persistência fica em memória, e as duas leem e gravam o mesmo arquivo local. Por isso, veem a mesma lista, e as tarefas continuam no arquivo depois que os programas param.
 
-Como o domínio é pequeno e tem regras claras, esta funcionalidade também serve de exemplo para a rota DDD do projeto.
-
 ### Termos do domínio
 
 | Termo | Significado |

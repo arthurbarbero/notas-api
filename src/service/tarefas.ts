@@ -4,8 +4,6 @@ import type { RepositorioDeTarefas } from '../store/repositorio.js'
 
 export type DependenciasDoServico = { repositorio: RepositorioDeTarefas }
 
-// DDD-310: Serviço de aplicação. Cada função é um caso de uso da spec e guarda as regras dele,
-// como "a tarefa nasce aberta". O serviço coordena o domínio e o repositório, e nenhuma regra fica na borda.
 export async function criarTarefa(titulo: Titulo, { repositorio }: DependenciasDoServico): Promise<Tarefa> {
   return repositorio.adicionar((id) => ({ id, titulo, situacao: 'open' }) as Tarefa)
 }

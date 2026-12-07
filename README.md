@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/capa-escura.jpg">
-    <img src="docs/readme/capa-clara.jpg" alt="notas-api: API e CLI de tarefas, construídas com IA para ensinar DDD">
+    <img src="docs/readme/capa-clara.jpg" alt="notas-api: API e CLI de tarefas, construídas com IA">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  API HTTP (interface que outros programas chamam pela rede) e CLI (interface de linha de comando) para gerenciar tarefas. O projeto foi construído com IA e serve para ensinar DDD (em inglês <i>Domain-Driven Design</i>, projeto guiado pelo domínio).
+  API HTTP (interface que outros programas chamam pela rede) e CLI (interface de linha de comando) para gerenciar tarefas. O projeto foi construído com IA.
 </p>
 
 ## Ferramentas
