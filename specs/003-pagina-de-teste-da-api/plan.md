@@ -48,23 +48,6 @@ Os arquivos de teste estão na seção 5.
 - `src/controllers/tarefas.ts` passa a importar `src/controllers/pagina.ts`.
 - Domínio, serviço e repositório não mudam, e nenhum deles conhece a página.
 
-### Paradas da rota DDD
-
-A rota atual tem 14 paradas (prova na seção 6). Este plano acrescenta uma:
-
-| Parada | Conceito | Onde |
-|---|---|---|
-| DDD-440 | Linguagem publicada | topo de `src/pagina/cliente.ts` |
-
-Texto proposto, com 2 linhas:
-
-```ts
-// DDD-440: Linguagem publicada. O JSON das quatro rotas é o contrato da API com quem está fora dela.
-// A página conhece só esse contrato: declara os próprios tipos, não importa o domínio e deixa as regras para a API.
-```
-
-A parada fica na estação 400 porque trata da fronteira. Ela mostra o outro lado da validação (DDD-410) e da tradução de erro (DDD-420).
-
 ## 2. Modelo de dados
 
 ### Linguagem publicada: `src/pagina/cliente.ts`
@@ -253,7 +236,7 @@ Recebido  {
 - **D-9. HTML montado como texto, com o modelo `html`.** O título de uma tarefa é texto livre e não pode virar HTML. O modelo escapa todo valor interpolado, e um trecho já montado entra sem escapar de novo. A política de segurança é a segunda barreira, porque bloqueia script e atributo de evento embutidos. Por isso, o HTML montado não usa o atributo `style`. **Custo:** uma rotina pequena, usada por todo o `desenhar()`, que entra pelo princípio 8, e não pelo 6.
 - **D-10. Duas rotinas, e não uma função por botão (princípio 6).** `executar()` trata todas as ações, e `desenhar()` monta todas as regiões. **Custo:** um `switch` com oito casos.
 - **D-11. A página não usa zod (princípio 2).** O zod valida a entrada externa na fronteira da API, onde ela vira domínio. A página não tem domínio: ela mostra o que a API devolveu. Levar o zod ao navegador pediria servir `node_modules` ou um empacotador. A página só confere se a resposta da listagem é uma lista. **Custo:** uma resposta fora do contrato aparece crua no painel, sem mensagem de esquema.
-- **D-12. Linguagem publicada (DDD-440).** A página declara os próprios tipos do JSON e não importa `src/domain/`. O `Titulo` do domínio é uma marca do zod, e só o esquema do domínio cria um. **Custo:** o formato da tarefa fica escrito em dois lugares (R-5).
+- **D-12. Linguagem publicada.** A página declara os próprios tipos do JSON e não importa `src/domain/`. O `Titulo` do domínio é uma marca do zod, e só o esquema do domínio cria um. **Custo:** o formato da tarefa fica escrito em dois lugares (R-5).
 - **D-13. O filtro livre muda só o painel.** A lista segue os botões de filtro e nunca mostra um recorte diferente do filtro marcado. **Custo:** para ver o resultado do filtro livre, a pessoa lê o JSON no painel.
 - **D-14. Depois de um 2xx que muda tarefas, a página lista de novo.** A lista sempre mostra o que a API tem, sem cópia própria (RF-4), e o painel mostra os dois pedidos. **Custo:** um `GET` a mais por ação.
 - **D-15. Diálogo nativo `<dialog>`.** O `showModal()` prende o foco, o Esc fecha, e o foco volta ao botão que abriu. "Cancelar" recebe o foco inicial: um Enter distraído não remove nada (princípio 8). **Custo:** `pagina.ts` abre e fecha o diálogo conforme o estado.
@@ -311,7 +294,6 @@ Provas feitas para este plano, com scripts descartáveis fora do repositório:
 - O TypeScript 7 só tem API instável para traduzir código (`./unstable/*`). O esbuild está na árvore só como dependência do tsx.
 - O tsx repassa `--disable-warning=ExperimentalWarning` ao Node, e o aviso some.
 - O `node --test` repassa a mesma opção ao processo de cada arquivo de teste. Sem ela, o aviso aparece; com ela, some, e o teste passa.
-- A rota DDD tem 14 paradas, e a 440 está livre.
 - As fontes vieram da API de CSS do Google Fonts, no bloco `latin`. A licença das duas é a SIL OFL 1.1.
 
 ## 7. Pontos para decisão humana

@@ -1,5 +1,3 @@
-// DDD-440: Linguagem publicada. O JSON das quatro rotas é o contrato da API com quem está fora dela.
-// A página conhece só esse contrato: declara os próprios tipos, não importa o domínio e deixa as regras para a API.
 export type TarefaDaApi = { id: number; titulo: string; situacao: 'open' | 'done' }
 export type ErroDaApi = { erro: string; mensagem: string }
 

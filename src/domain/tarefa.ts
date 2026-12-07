@@ -1,10 +1,5 @@
 import { z } from 'zod'
 
-// DDD-110: Linguagem ubíqua. Os nomes deste arquivo são os termos do glossário da spec:
-// tarefa, título, situação, filtro. Quem lê a spec e quem lê o código usa as mesmas palavras.
-
-// DDD-120: Objeto de valor. O título não tem identidade: vale só pelo texto.
-// Ele se valida ao nascer, e a marca do zod impede que um texto cru circule como título.
 export const TituloSchema = z
   .string({
     error: (problema) => (problema.input === undefined ? 'O título é obrigatório.' : 'O título deve ser um texto.'),
@@ -21,8 +16,6 @@ export type Situacao = z.infer<typeof SituacaoSchema>
 export const IdDaTarefaSchema = z.number().int().positive()
 export type IdDaTarefa = z.infer<typeof IdDaTarefaSchema>
 
-// DDD-130: Entidade. A tarefa tem identidade: o id não muda e nunca se repete.
-// Duas tarefas com o mesmo título continuam diferentes, porque o id as separa.
 export const TarefaSchema = z.object({
   id: IdDaTarefaSchema,
   titulo: TituloSchema,

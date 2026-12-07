@@ -12,8 +12,6 @@ export type OpcoesDoArquivo = { trocar?: Trocar }
 
 const CODIGOS_DE_ARQUIVO_OCUPADO = ['EPERM', 'EBUSY', 'EACCES']
 
-// DDD-230: Implementação trocável. Arquivo, fila e troca atômica são detalhes desta classe.
-// Nenhum deles aparece na interface, e por isso o domínio e o serviço continuam sem saber que existe um disco.
 export class RepositorioEmArquivo implements RepositorioDeTarefas {
   readonly #caminho: string
   readonly #trocar: Trocar

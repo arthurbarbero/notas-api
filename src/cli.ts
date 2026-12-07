@@ -40,8 +40,6 @@ class ArgumentoAMais extends Error {
   }
 }
 
-// DDD-430: Duas bordas, um domínio. A CLI valida com os mesmos esquemas e chama o mesmo serviço da API.
-// Nenhuma regra de negócio mora aqui: a CLI só traduz argumentos em pedidos, e erros em texto e código de saída.
 async function executar(comando: string | undefined, argumentos: string[], { repositorio }: DependenciasDoServico): Promise<void> {
   if (comando === 'criar') {
     const tarefa = await criarTarefa(TituloSchema.parse(argumentos.join(' ')), { repositorio })

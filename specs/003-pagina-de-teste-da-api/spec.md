@@ -73,7 +73,7 @@ Os traços abaixo saíram da página inicial do site de referência, aberta no n
 - **HU-4.** Como pessoa que testa a API, quero enviar dado inválido e identificador que não existe, para ver os erros que a API devolve.
 - **HU-5.** Como pessoa que usa a página, quero confirmar antes de remover uma tarefa, para não apagar nada por engano.
 - **HU-6.** Como pessoa que usa a CLI e a página, quero atualizar a lista na página, para ver as mudanças feitas pela CLI.
-- **HU-7.** Como pessoa que estuda DDD, quero que a página só fale HTTP com a API, para ver que as regras ficam no domínio.
+- **HU-7.** Como pessoa que desenvolve o projeto, quero que a página só fale HTTP com a API, para as regras ficarem no domínio, e não na página.
 - **HU-8.** Como pessoa autora do projeto, quero uma página escura, com a identidade de referência e azul bebê neon, para ter uma ferramenta bonita.
 - **HU-9.** Como pessoa autora do projeto, quero que o nome da empresa da referência fique fora do repositório, para manter o repositório pessoal.
 - **HU-10.** Como pessoa que usa só o teclado, quero usar todas as funções da página, para testar a API sem mouse.

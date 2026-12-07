@@ -1,6 +1,6 @@
 # notas-api
 
-API e CLI de notas, construídas com IA e usadas para ensinar DDD.
+API e CLI de notas, construídas com IA.
 
 ## Stack
 - Node 22 LTS; TypeScript com módulos ES (ESM) e `strict` (NodeNext: import relativo termina em `.js`).
@@ -30,6 +30,7 @@ API e CLI de notas, construídas com IA e usadas para ensinar DDD.
 - Lógica nova nasce com teste; `typecheck` e `test` sempre verdes.
 - Nunca commitar segredo nem ler `.env`.
 - Função de reaproveitamento só para rotina grande usada em mais de um lugar; nada de função minúscula que resolve "um parafuso".
+- Comentário só quando guarda o porquê de uma decisão que o código não mostra.
 
 ## Fluxo de trabalho
 `/especificar` → `/planejar` → `/tarefas` → `/implementar`, com revisão humana entre as fases. Cada feature tem a pasta `specs/<NNN>-<slug>/`; antes de mexer numa feature, leia o que já existe nela.

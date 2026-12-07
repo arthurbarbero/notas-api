@@ -5,8 +5,6 @@ import { TituloSchema } from '../domain/tarefa.js'
 import { RepositorioEmMemoria } from '../store/repositorio-em-memoria.js'
 import { buscarTarefa, concluirTarefa, criarTarefa, listarTarefas, removerTarefa } from './tarefas.js'
 
-// DDD-610: Teste como especificação. Cada teste leva no nome o critério de aceite que prova.
-// Quem lê a lista de testes lê a spec, e um teste vermelho aponta o critério quebrado.
 describe('serviço de tarefas', () => {
   const comprarPao = TituloSchema.parse('Comprar pão')
   const pagarLuz = TituloSchema.parse('Pagar a luz')
